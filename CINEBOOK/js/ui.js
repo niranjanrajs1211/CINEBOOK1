@@ -1,14 +1,13 @@
 (function (root) {
   "use strict";
 
-  function appRootPath() {
-    var pathname = root.location.pathname;
-    var directory = pathname.slice(0, pathname.lastIndexOf("/") + 1);
-    return /\/pages\/$/.test(directory) ? directory.slice(0, -"pages/".length) : directory;
+  function isInsidePages() {
+    return Boolean(root.location && /\/pages\//i.test(root.location.pathname));
   }
 
   function appUrl(path) {
-    return appRootPath() + path.replace(/^\/+/, "");
+    var cleanPath = String(path || "").replace(/^\/+/, "");
+    return isInsidePages() ? "../" + cleanPath : cleanPath;
   }
 
   function brandMark() {
@@ -69,8 +68,8 @@
       '<a class="brand" href="' + appUrl("index.html") + '" aria-label="CineBook home">' + brandMark() + '<span>Cine<span class="brand-accent">Book</span></span></a>' +
       '<nav class="nav-links" data-nav-links aria-label="Primary navigation">' +
       navLink("index.html", "Home") + navLink("pages/movies.html", "Movies") + navLink("pages/theatres.html", "Theatres") +
-      (user && user.role === "owner" ? '<a href="' + appUrl("pages/owner-dashboard.html") + '">Owner</a>' : "") +
-      (user && user.role === "admin" ? '<a href="' + appUrl("pages/admin-dashboard.html") + '">Admin</a>' : "") +
+      (user && user.role === "owner" ? navLink("pages/owner-dashboard.html", "Owner") : "") +
+      (user && user.role === "admin" ? navLink("pages/admin-dashboard.html", "Admin") : "") +
       '</nav><form class="nav-search" role="search" data-site-search><label class="sr-only" for="cinebook-search">Search movies</label>' +
       '<span class="nav-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg></span>' +
       '<input id="cinebook-search" type="search" autocomplete="off" placeholder="Search movies, theatres" aria-controls="cinebook-search-suggestions" aria-expanded="false">' +
@@ -105,6 +104,19 @@
         showToast("You have been logged out.", "info");
       }
     };
+    var searchForm = container.querySelector("[data-site-search]");
+    var searchInput = container.querySelector("#cinebook-search");
+    if (searchForm && searchInput) {
+      searchForm.addEventListener("submit", function (event) {
+        if (document.getElementById("hero-slides") || document.getElementById("movies-grid")) {
+          return;
+        }
+        event.preventDefault();
+        var query = searchInput.value.trim();
+        var target = appUrl("pages/movies.html") + (query ? "?search=" + encodeURIComponent(query) : "");
+        root.location.assign(target);
+      });
+    }
     return container;
   }
 
@@ -120,7 +132,8 @@
       '">' + brandMark() + '<span>Cine<span class="brand-accent">Book</span></span></a>' +
       '<p>Curated cinema ticketing &amp; theatre management across India.</p></div>' +
       '<nav class="footer-links" aria-label="Footer navigation"><a href="' + appUrl("pages/about.html") +
-      '"' + (isCurrentPage("pages/about.html") ? ' aria-current="page"' : "") + '>About</a><a href="mailto:hello@cinebook.demo">Contact</a>' +
+      '"' + (isCurrentPage("pages/about.html") ? ' aria-current="page"' : "") + '>About</a><a href="' + appUrl("pages/contact.html") +
+      '"' + (isCurrentPage("pages/contact.html") ? ' aria-current="page"' : "") + '>Contact</a>' +
       '<span class="footer-socials" aria-hidden="true">' +
       '<span class="footer-social-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg></span>' +
       '<span class="footer-social-icon"><svg viewBox="0 0 24 24"><path d="M5 4l14 16M19 4 5 20"></path></svg></span>' +
@@ -128,6 +141,19 @@
       '</span></nav></div>' +
       '<div class="footer-bottom"><p>&copy; ' + new Date().getFullYear() + ' CineBook Entertainment Pvt. Ltd. All rights reserved.</p>' +
       '<a href="' + appUrl("pages/login.html") + '">Theatre Owner / Admin Login</a></div></div></footer>';
+    var searchForm = container.querySelector("[data-site-search]");
+    var searchInput = container.querySelector("#cinebook-search");
+    if (searchForm && searchInput) {
+      searchForm.addEventListener("submit", function (event) {
+        if (document.getElementById("hero-slides") || document.getElementById("movies-grid")) {
+          return;
+        }
+        event.preventDefault();
+        var query = searchInput.value.trim();
+        var target = appUrl("pages/movies.html") + (query ? "?search=" + encodeURIComponent(query) : "");
+        root.location.assign(target);
+      });
+    }
     return container;
   }
 

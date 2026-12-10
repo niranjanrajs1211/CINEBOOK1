@@ -181,8 +181,11 @@
 }
 
 .admin-workspace {
+  display: flex;
   min-width: 0;
+  min-height: 100vh;
   flex: 1;
+  flex-direction: column;
 }
 
 .admin-topbar {
@@ -245,6 +248,7 @@
 .admin-main {
   display: flex;
   width: min(100%, 1500px);
+  flex: 1 0 auto;
   flex-direction: column;
   gap: 28px;
   margin-inline: auto;
@@ -429,6 +433,84 @@
 
 .admin-bookings-table {
   min-width: 760px;
+}
+
+.admin-messages-table {
+  min-width: 720px;
+}
+
+.admin-refresh-messages {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 12px;
+}
+
+.admin-messages-notice {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-outline-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-elevated);
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.admin-messages-notice.is-error {
+  border-color: rgb(200 35 51 / 55%);
+  background: var(--color-accent-container);
+  color: #ffafb7;
+}
+
+.admin-messages-notice[hidden] {
+  display: none;
+}
+
+.admin-message-subject {
+  color: var(--color-on-surface) !important;
+  font-weight: 600;
+}
+
+.admin-message-preview {
+  display: block;
+  max-width: 340px;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 11px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-message-detail {
+  display: grid;
+  gap: 14px;
+}
+
+.admin-message-meta {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-elevated);
+  font-size: 13px;
+}
+
+.admin-message-meta p {
+  color: var(--color-muted);
+}
+
+.admin-message-meta strong {
+  color: var(--color-on-surface);
+}
+
+.admin-message-body {
+  color: var(--color-on-surface);
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .admin-actions-heading,

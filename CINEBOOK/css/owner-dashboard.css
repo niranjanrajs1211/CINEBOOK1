@@ -171,8 +171,11 @@
 }
 
 .owner-workspace {
+  display: flex;
   min-width: 0;
+  min-height: 100vh;
   flex: 1;
+  flex-direction: column;
 }
 
 .owner-topbar {
@@ -272,6 +275,7 @@
 .owner-main {
   display: flex;
   width: min(100%, 1500px);
+  flex: 1 0 auto;
   flex-direction: column;
   gap: 28px;
   margin-inline: auto;

@@ -566,6 +566,11 @@ p {
   color: var(--color-accent);
 }
 
+.footer-links a[aria-current="page"] {
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
 .footer-bottom {
   margin-top: 24px;
   padding-top: 18px;

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Contact CineBook support for booking help, refunds, or theatre partnership enquiries.">
+  <title>Contact Us — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/contact.css">
+</head>
+<body class="contact-page">
+  <div data-cinebook-navbar></div>
+
+  <main class="contact-main">
+    <div class="contact-container contact-content">
+      <section class="contact-header" aria-labelledby="contact-title">
+        <h1 id="contact-title">Contact Us</h1>
+        <p>Questions about a booking, refund, or partnering your theatre with CineBook? Send us a note and our support team will reply within 24 hours.</p>
+      </section>
+
+      <section class="contact-grid" aria-label="Contact form and details">
+        <div class="contact-card contact-form-card">
+          <h2>Send us a message</h2>
+
+          <div class="contact-alert contact-alert-success" id="contact-success" role="status" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="m8.5 12.2 2.4 2.4 4.8-4.8"></path>
+            </svg>
+            <span>Thank you! Your message has been sent.</span>
+          </div>
+
+          <div class="contact-alert contact-alert-error" id="contact-submit-error" role="alert" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v5"></path>
+              <circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span id="contact-submit-error-text"></span>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="contact-form-row">
+              <div class="contact-field">
+                <label for="c-name">Name</label>
+                <input id="c-name" name="name" type="text" maxlength="120" autocomplete="name" placeholder="Your full name" required aria-describedby="name-error">
+                <p class="contact-field-error" id="name-error" role="alert" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                  <span></span>
+                </p>
+              </div>
+
+              <div class="contact-field">
+                <label for="c-phone">Phone <span class="contact-optional">(optional)</span></label>
+                <input id="c-phone" name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+91 98400 00000" aria-describedby="phone-error">
+                <p class="contact-field-error" id="phone-error" role="alert" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v5"></path>
+                    <circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                  <span></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-error">
+              <p class="contact-field-error" id="email-error" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 8v5"></path>
+                  <circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span></span>
+              </p>
+            </div>
+
+            <div class="contact-field">
+              <label for="c-subject">Subject</label>
+              <input id="c-subject" name="subject" type="text" maxlength="160" autocomplete="off" placeholder="How can we help?" required aria-describedby="subject-error">
+              <p class="contact-field-error" id="subject-error" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 8v5"></path>
+                  <circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span></span>
+              </p>
+            </div>
+
+            <div class="contact-field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" rows="4" maxlength="2000" placeholder="Write your message here..." required aria-describedby="message-error"></textarea>
+              <p class="contact-field-error" id="message-error" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 8v5"></path>
+                  <circle cx="12" cy="16.2" r=".7" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span></span>
+              </p>
+            </div>
+
+            <div class="contact-form-actions">
+              <button class="button contact-submit-button" id="send-message-btn" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"></path>
+                  <path d="M22 2 11 13"></path>
+                </svg>
+                <span id="send-message-label">Send Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-card contact-details-card" aria-label="Contact details">
+          <h2>Get in touch</h2>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="m4 7 8 6 8-6"></path>
+                </svg>
+              </span>
+              <div class="contact-info-copy">
+                <span class="contact-info-label">Email Support</span>
+                <a class="contact-info-title" href="mailto:support@cinebook.in">support@cinebook.in</a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
+                </svg>
+              </span>
+              <div class="contact-info-copy">
+                <span class="contact-info-label">Phone Helpline</span>
+                <a class="contact-info-title contact-tabular" href="tel:+914448129000">+91 44 4812 9000</a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+              </span>
+              <div class="contact-info-copy">
+                <span class="contact-info-label">Head Office</span>
+                <span class="contact-info-text">42 Cathedral Road, Gopalapuram, Chennai 600086</span>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3.5 2"></path>
+                </svg>
+              </span>
+              <div class="contact-info-copy">
+                <span class="contact-info-label">Working Hours</span>
+                <span class="contact-info-text contact-tabular">Mon – Sun · 9:00 AM to 11:00 PM IST</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-social-row">
+            <span>Follow CineBook</span>
+            <div class="contact-social-links" aria-hidden="true">
+              <span class="contact-social-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </span>
+              <span class="contact-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.6-8.69L1.5 2h6.71l4.64 6.13L18.244 2Zm-1.15 18h1.8L7.23 3.9H5.3L17.094 20Z"></path>
+                </svg>
+              </span>
+              <span class="contact-social-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="contact-faq" aria-labelledby="faq-heading">
+        <div class="contact-faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+          <p>Quick answers about booking, cancellations, payments, tickets, and login.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1" id="faq-trigger-1">
+              <span>How many seats can I book in a single reservation?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1">
+              You can select up to 8 seats per booking across Silver, Gold, and Premium tiers on the Seat Selection map.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-trigger-2">
+              <span>Can I cancel my booking and release my seats?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" hidden>
+              Yes. Open My Bookings, select an upcoming reservation, and click Cancel Booking before showtime to release your seats.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-trigger-3">
+              <span>Which payment methods are supported on CineBook?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" hidden>
+              CineBook supports UPI, Credit/Debit Cards, and Net Banking in demo mode—no real financial transactions are processed.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4" id="faq-trigger-4">
+              <span>How do I use my QR e-ticket at the theatre?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" hidden>
+              Show your digital ticket pass with the QR code and Booking ID from the Confirmation screen or My Bookings at the auditorium entrance.
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5" id="faq-trigger-5">
+              <span>Do I need an account just to browse movies and showtimes?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" hidden>
+              No. You can browse movies, theatres, and showtimes freely—login is only required when you book tickets.
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>

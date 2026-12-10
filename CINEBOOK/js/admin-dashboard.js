@@ -7,6 +7,7 @@
   var users = [];
   var shows = [];
   var bookings = [];
+  var contactMessages = [];
   var editingMovieId = null;
   var posterDataUrl = "";
   var posterProcessing = false;
@@ -507,6 +508,176 @@
       body.appendChild(row);
     });
     empty.hidden = filteredBookings.length !== 0;
+  }
+
+  function isPermissionDeniedError(error) {
+    if (!error) {
+      return false;
+    }
+    if (error.status === 401 || error.status === 403 || error.code === "42501") {
+      return true;
+    }
+    return /row-level security|permission denied|not authorized|unauthorized|forbidden|jwt/i.test(String(error.message || ""));
+  }
+
+  function setMessagesNotice(message, isError) {
+    var notice = document.getElementById("messages-notice");
+    if (!notice) {
+      return;
+    }
+    notice.textContent = message || "";
+    notice.classList.toggle("is-error", Boolean(isError));
+    notice.setAttribute("role", isError ? "alert" : "status");
+    notice.hidden = !message;
+  }
+
+  function messageTimestamp(record) {
+    return String(record && (record.created_at || record.createdAt || record.date) || "");
+  }
+
+  function renderMessages() {
+    var body = document.getElementById("messages-tbody");
+    var empty = document.getElementById("messages-empty");
+    if (!body || !empty) {
+      return;
+    }
+    body.replaceChildren();
+    contactMessages.forEach(function (item) {
+      var row = document.createElement("tr");
+      var nameCell = appendCell(row, "admin-movie-title", item.name || "Unnamed sender");
+      if (item.phone) {
+        nameCell.appendChild(element("small", "", item.phone));
+      }
+      appendCell(row, "", item.email || "—");
+      var subjectCell = appendCell(row, "admin-message-subject", item.subject || "(No subject)");
+      if (item.message) {
+        subjectCell.appendChild(element("small", "admin-message-preview", item.message));
+      }
+      appendCell(row, "admin-booking-date", formatDate(messageTimestamp(item)));
+
+      var actionsCell = document.createElement("td");
+      var actions = element("div", "admin-row-actions");
+      var view = element("button", "admin-icon-button", "↗");
+      view.type = "button";
+      view.setAttribute("aria-label", "View message from " + (item.name || "sender"));
+      view.dataset.viewMessage = String(item.id);
+      var remove = element("button", "admin-icon-button", "×");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Delete message from " + (item.name || "sender"));
+      remove.dataset.deleteMessage = String(item.id);
+      actions.appendChild(view);
+      actions.appendChild(remove);
+      actionsCell.appendChild(actions);
+      row.appendChild(actionsCell);
+      body.appendChild(row);
+    });
+    empty.hidden = contactMessages.length !== 0 || !document.getElementById("messages-notice").hidden;
+  }
+
+  function loadMessages() {
+    var refreshBtn = document.getElementById("refresh-messages-btn");
+    if (!root.CineBookSupabase || typeof root.CineBookSupabase.select !== "function") {
+      contactMessages = [];
+      setMessagesNotice("Supabase client is unavailable. Unable to load contact messages.", true);
+      renderMessages();
+      return;
+    }
+    if (refreshBtn) {
+      refreshBtn.disabled = true;
+    }
+    setMessagesNotice("Loading contact messages…", false);
+    document.getElementById("messages-empty").hidden = true;
+
+    root.CineBookSupabase.select("contact_messages", "select=*")
+      .then(function (rows) {
+        contactMessages = Array.isArray(rows)
+          ? rows.slice().sort(function (left, right) {
+            return messageTimestamp(right).localeCompare(messageTimestamp(left));
+          })
+          : [];
+        setMessagesNotice("", false);
+        renderMessages();
+      })
+      .catch(function (error) {
+        contactMessages = [];
+        if (isPermissionDeniedError(error)) {
+          setMessagesNotice("Access denied: only authenticated Supabase admins can read contact messages (blocked by Row Level Security).", true);
+        } else {
+          setMessagesNotice("Could not load contact messages: " + (error && error.message ? error.message : "Unknown error."), true);
+        }
+        renderMessages();
+      })
+      .finally(function () {
+        if (refreshBtn) {
+          refreshBtn.disabled = false;
+        }
+      });
+  }
+
+  function openMessageDialog(messageId) {
+    var record = contactMessages.find(function (item) {
+      return String(item.id) === String(messageId);
+    });
+    if (!record) {
+      return;
+    }
+    var detail = element("div", "admin-message-detail");
+    var meta = element("div", "admin-message-meta");
+    var fromLine = document.createElement("p");
+    fromLine.appendChild(element("strong", "", "From: "));
+    fromLine.appendChild(document.createTextNode((record.name || "Unnamed") + " (" + (record.email || "No email") + ")"));
+    meta.appendChild(fromLine);
+    if (record.phone) {
+      var phoneLine = document.createElement("p");
+      phoneLine.appendChild(element("strong", "", "Phone: "));
+      phoneLine.appendChild(document.createTextNode(record.phone));
+      meta.appendChild(phoneLine);
+    }
+    var dateLine = document.createElement("p");
+    dateLine.appendChild(element("strong", "", "Date: "));
+    dateLine.appendChild(document.createTextNode(formatDate(messageTimestamp(record))));
+    meta.appendChild(dateLine);
+    detail.appendChild(meta);
+    detail.appendChild(element("p", "admin-message-body", record.message || ""));
+    root.CineBookUI.openModal(detail, { title: record.subject || "Contact Message" });
+  }
+
+  function requestDeleteMessage(messageId) {
+    var record = contactMessages.find(function (item) {
+      return String(item.id) === String(messageId);
+    });
+    if (!record) {
+      return;
+    }
+    if (!root.confirm("Delete message from \"" + (record.name || record.email || "this sender") + "\"?")) {
+      return;
+    }
+    if (!root.CineBookSupabase || typeof root.CineBookSupabase.remove !== "function") {
+      root.CineBookUI.showToast("Supabase client is unavailable.", "error");
+      return;
+    }
+    root.CineBookSupabase.remove("contact_messages", record.id)
+      .then(function (deleted) {
+        if (Array.isArray(deleted) && deleted.length === 0) {
+          var denied = new Error("Permission denied by Row Level Security.");
+          denied.status = 403;
+          throw denied;
+        }
+        contactMessages = contactMessages.filter(function (item) {
+          return String(item.id) !== String(record.id);
+        });
+        renderMessages();
+        root.CineBookUI.showToast("Contact message deleted.", "success");
+      })
+      .catch(function (error) {
+        if (isPermissionDeniedError(error)) {
+          var msg = "Permission denied: only authenticated Supabase admins can delete contact messages.";
+          setMessagesNotice(msg, true);
+          root.CineBookUI.showToast(msg, "error", 5000);
+        } else {
+          root.CineBookUI.showToast("Could not delete message: " + (error && error.message ? error.message : "Unknown error."), "error", 5000);
+        }
+      });
   }
 
   function refreshDashboard() {
@@ -1024,6 +1195,24 @@
         root.CineBookAuth.logout("index.html");
       });
     });
+    var refreshMessagesBtn = document.getElementById("refresh-messages-btn");
+    if (refreshMessagesBtn) {
+      refreshMessagesBtn.addEventListener("click", loadMessages);
+    }
+    var messagesBody = document.getElementById("messages-tbody");
+    if (messagesBody) {
+      messagesBody.addEventListener("click", function (event) {
+        var viewButton = event.target.closest("[data-view-message]");
+        if (viewButton) {
+          openMessageDialog(viewButton.dataset.viewMessage);
+          return;
+        }
+        var deleteButton = event.target.closest("[data-delete-message]");
+        if (deleteButton) {
+          requestDeleteMessage(deleteButton.dataset.deleteMessage);
+        }
+      });
+    }
     root.addEventListener("resize", drawRevenueChart);
   }
 
@@ -1047,6 +1236,7 @@
     renderAdminIdentity();
     bindEvents();
     refreshDashboard();
+    loadMessages();
   }
 
   if (document.readyState === "loading") {

@@ -294,9 +294,28 @@
 }
 
 .auth-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   color: var(--color-muted);
   font-size: 11px;
   text-align: center;
+}
+
+.auth-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 12px;
+}
+
+.auth-footer-links a {
+  color: var(--color-muted);
+}
+
+.auth-footer-links a:hover {
+  color: var(--color-accent);
 }
 
 @media (max-width: 480px) {
