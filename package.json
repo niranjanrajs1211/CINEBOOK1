@@ -1,0 +1,12 @@
+{
+  "name": "cinebook",
+  "version": "1.0.0",
+  "description": "CineBook Movie Booking Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
