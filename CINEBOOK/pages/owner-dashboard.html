@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Manage your theatre shows, bookings and revenue on CineBook.">
+  <title>Theatre Owner Dashboard — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/owner-dashboard.css">
+</head>
+<body class="owner-dashboard-page">
+  <div data-cinebook-navbar hidden aria-hidden="true"></div>
+  <div data-cinebook-footer hidden aria-hidden="true"></div>
+
+  <div class="owner-app-shell">
+    <aside class="owner-sidebar" aria-label="Theatre Owner navigation">
+      <div>
+        <a class="owner-brand" href="../index.html" aria-label="CineBook home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M10 9.5 14.5 12 10 14.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="owner-brand-copy"><strong>Cine<span>Book</span></strong><small>Owner Portal</small></span>
+        </a>
+
+        <nav class="owner-nav" aria-label="Dashboard sections">
+          <a class="owner-nav-link is-active" href="#summary-cards" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">01</span><span>Dashboard</span>
+          </a>
+          <a class="owner-nav-link" href="#manage-shows">
+            <span class="nav-icon" aria-hidden="true">02</span><span>Manage Shows</span>
+          </a>
+          <a class="owner-nav-link" href="#recent-bookings">
+            <span class="nav-icon" aria-hidden="true">03</span><span>Bookings</span>
+          </a>
+          <a class="owner-nav-link" href="#analytics-charts">
+            <span class="nav-icon" aria-hidden="true">04</span><span>Revenue</span>
+          </a>
+          <a class="owner-nav-link" href="theatre-profile.html">
+            <span class="nav-icon" aria-hidden="true">05</span><span>Theatre Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-account">
+        <div class="sidebar-user">
+          <span class="owner-avatar" id="owner-avatar" aria-hidden="true">O</span>
+          <span class="sidebar-user-copy"><strong id="sidebar-owner-name">Theatre Owner</strong><small>Owner account</small></span>
+        </div>
+        <button class="sidebar-logout" type="button" data-owner-logout>
+          <span aria-hidden="true">↪</span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="owner-workspace">
+      <header class="owner-topbar">
+        <div class="owner-welcome">
+          <button class="mobile-owner-menu" id="mobile-sidebar-btn" type="button"
+            aria-label="Toggle owner menu" aria-expanded="false" aria-controls="mobile-owner-nav">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="owner-welcome-copy">
+            <h1 id="welcome-title">Welcome</h1>
+            <p id="theatre-profile">
+              <span class="location-dot" aria-hidden="true"></span>
+              <span id="theatre-profile-text">Select a theatre to view its dashboard</span>
+            </p>
+          </div>
+        </div>
+        <div class="owner-topbar-actions">
+          <label class="sr-only" for="theatre-select">Manage a theatre</label>
+          <select class="select theatre-select" id="theatre-select"></select>
+          <span class="live-status" id="live-status"><span aria-hidden="true"></span> Live Box Office</span>
+        </div>
+      </header>
+
+      <nav class="mobile-owner-nav" id="mobile-owner-nav" aria-label="Mobile dashboard sections" hidden>
+        <a href="#summary-cards">Dashboard</a>
+        <a href="#manage-shows">Manage Shows</a>
+        <a href="#recent-bookings">Bookings</a>
+        <a href="#analytics-charts">Revenue</a>
+        <a href="theatre-profile.html">Theatre Profile</a>
+        <button type="button" data-owner-logout>Log out</button>
+      </nav>
+
+      <main class="owner-main">
+        <section class="theatre-notice" id="theatre-notice" role="status" hidden>
+          <span class="notice-symbol" aria-hidden="true">!</span>
+          <div><strong id="notice-title"></strong><p id="notice-message"></p></div>
+        </section>
+
+        <section class="owner-metrics" id="summary-cards" aria-label="Key metrics">
+          <article class="metric-card">
+            <div class="metric-label"><span>Total Shows</span><span class="metric-icon" aria-hidden="true">S</span></div>
+            <div class="metric-value-row"><strong id="metric-shows">0</strong><span class="metric-tag">Scheduled</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label"><span>Total Bookings</span><span class="metric-icon" aria-hidden="true">B</span></div>
+            <div class="metric-value-row"><strong id="metric-bookings">0</strong><span class="metric-tag">Tickets</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label"><span>Total Revenue</span><span class="metric-icon" aria-hidden="true">₹</span></div>
+            <div class="metric-value-row"><strong id="metric-revenue">₹0</strong><span class="metric-tag">Paid</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-label"><span>Average Occupancy</span><span class="metric-icon" aria-hidden="true">O</span></div>
+            <div class="metric-value-row"><strong id="metric-occupancy">0%</strong><span class="metric-tag">Across shows</span></div>
+          </article>
+        </section>
+
+        <section class="dashboard-panel shows-panel" id="manage-shows" aria-label="Manage shows">
+          <div class="panel-heading">
+            <div>
+              <h2>Manage Shows</h2>
+              <p>Schedule, update, or remove screen showtimes.</p>
+            </div>
+            <button class="button" id="add-show-btn" type="button"><span aria-hidden="true">+</span> Add Show</button>
+          </div>
+          <div class="table-scroll">
+            <table class="owner-table shows-table">
+              <caption class="sr-only">Scheduled shows for the selected theatre</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Movie</th>
+                  <th scope="col">Screen</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Price from</th>
+                  <th scope="col" class="actions-heading">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shows-tbody"></tbody>
+            </table>
+            <div class="table-empty" id="shows-empty" hidden>No shows are scheduled for this theatre yet.</div>
+          </div>
+        </section>
+
+        <section class="owner-charts" id="analytics-charts" aria-label="Revenue and occupancy charts">
+          <article class="dashboard-panel chart-panel">
+            <div class="chart-heading">
+              <div><h2>Revenue (Last 7 Days)</h2><p>Daily box office collections in ₹</p></div>
+              <strong class="chart-highlight" id="revenue-peak">Peak: ₹0</strong>
+            </div>
+            <div class="revenue-chart" id="revenue-chart" role="img" aria-label="Revenue chart for the last seven days"></div>
+          </article>
+
+          <article class="dashboard-panel chart-panel">
+            <div class="chart-heading">
+              <div><h2>Seat Occupancy per Show</h2><p>Seats booked for scheduled shows</p></div>
+            </div>
+            <div class="occupancy-chart" id="occupancy-chart"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-panel bookings-panel" id="recent-bookings" aria-label="Recent bookings">
+          <div class="panel-heading bookings-heading">
+            <div><h2>Recent Bookings</h2><p>Bookings for the selected theatre.</p></div>
+            <label class="booking-search">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search bookings</span>
+              <input id="booking-search" type="search" placeholder="Search bookings" autocomplete="off">
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table class="owner-table bookings-table">
+              <caption class="sr-only">Bookings for the selected theatre</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Booking ID</th>
+                  <th scope="col">Movie</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Seats</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="amount-heading">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+            <div class="table-empty" id="bookings-empty" hidden>No bookings match this search.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="owner-dialog" id="show-dialog" aria-labelledby="show-dialog-title">
+    <form class="owner-dialog-form" id="show-form" novalidate>
+      <div class="dialog-heading">
+        <div><h2 id="show-dialog-title">Add Show</h2><p>Set the schedule and ticket prices for this show.</p></div>
+        <button class="icon-button" id="close-show-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="show-form-grid">
+        <div class="form-field form-field-wide">
+          <label for="show-movie">Movie <span aria-hidden="true">*</span></label>
+          <select class="select" id="show-movie" required></select>
+        </div>
+        <div class="form-field">
+          <label for="show-screen">Screen <span aria-hidden="true">*</span></label>
+          <select class="select" id="show-screen" required></select>
+        </div>
+        <div class="form-field">
+          <label for="show-format">Format <span aria-hidden="true">*</span></label>
+          <select class="select" id="show-format" required></select>
+        </div>
+        <div class="form-field">
+          <label for="show-date">Date <span aria-hidden="true">*</span></label>
+          <input class="input" id="show-date" type="date" required>
+        </div>
+        <div class="form-field">
+          <label for="show-time">Time <span aria-hidden="true">*</span></label>
+          <input class="input" id="show-time" type="time" required>
+        </div>
+        <div class="price-fields form-field-wide">
+          <p>Ticket prices (₹) <span aria-hidden="true">*</span></p>
+          <div class="price-grid">
+            <div class="form-field"><label for="price-standard">Standard</label><input class="input" id="price-standard" type="number" min="1" step="1" inputmode="numeric" required></div>
+            <div class="form-field"><label for="price-premium">Premium</label><input class="input" id="price-premium" type="number" min="1" step="1" inputmode="numeric" required></div>
+            <div class="form-field"><label for="price-recliner">Recliner</label><input class="input" id="price-recliner" type="number" min="1" step="1" inputmode="numeric" required></div>
+          </div>
+        </div>
+      </div>
+      <p class="form-error" id="show-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-show-dialog" type="button">Cancel</button>
+        <button class="button" type="submit">Save Show</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="owner-dialog confirm-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <div class="delete-dialog-content">
+      <div class="dialog-heading">
+        <div><h2 id="delete-dialog-title">Delete this show?</h2><p id="delete-dialog-message">This show will be removed from your schedule.</p></div>
+        <button class="icon-button" id="close-delete-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-delete" type="button">Keep Show</button>
+        <button class="button button-danger" id="confirm-delete" type="button">Delete Show</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/owner-dashboard.js"></script>
+</body>
+</html>

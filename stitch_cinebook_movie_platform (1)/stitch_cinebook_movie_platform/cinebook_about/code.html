@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — About</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Same Shell as Home) -->
+    <header class="sticky top-0 z-40 bg-surface-container/95 border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between gap-4">
+
+          <!-- Left: Logo + Primary Nav -->
+          <div class="flex items-center gap-8 shrink-0">
+            <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary shadow-sm group-hover:shadow-[0_0_16px_rgba(200,35,51,0.35)] transition-shadow duration-state-change">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                  <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Cine<span class="text-on-primary-container">Book</span></span>
+            </a>
+
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+              <a href="../home/CineBookHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Home</a>
+              <a href="../movies/CineBookMovies.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Movies</a>
+              <a href="../showtimes/MidnightHarbourShowtimes.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Theatres</a>
+            </nav>
+          </div>
+
+          <!-- Center: Wide Search Bar (Desktop) -->
+          <div class="hidden lg:flex flex-1 max-w-md mx-2">
+            <!-- COMPONENT: searchbar-standard -->
+            <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full rounded-md bg-surface-elevated border border-outline focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-state-change" onsubmit="event.preventDefault();">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted pl-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="desktop-search" type="search" aria-label="Search movies, theatres" placeholder="Search movies, theatres" class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 py-2 pl-2.5 pr-10">
+              <button type="submit" aria-label="Submit search" class="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: City Picker + Login/Sign Up + Mobile Menu -->
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none" aria-hidden="true">location_on</span>
+              <label for="city-select" class="sr-only">Select City</label>
+              <select id="city-select" aria-label="Select City" class="appearance-none rounded-md bg-surface-elevated border border-outline text-label-lg text-on-surface pl-9 pr-8 py-2 hover:border-outline-strong focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer transition-colors duration-state-change">
+                <option value="Chennai" selected>Chennai</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute right-2.5 pointer-events-none" aria-hidden="true">expand_more</span>
+            </div>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="../auth/CineBookAuth.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Login / Sign Up</span>
+            </a>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary">
+              <span class="material-symbols-outlined text-[22px]">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Search + Collapsible Nav -->
+        <div class="lg:hidden pb-3 pt-1">
+          <form role="search" class="relative flex items-center w-full rounded-md bg-surface-elevated border border-outline focus-within:border-primary" onsubmit="event.preventDefault();">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted pl-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="mobile-search" type="search" aria-label="Search movies, theatres" placeholder="Search movies, theatres" class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 py-2 pl-2.5 pr-4">
+          </form>
+        </div>
+
+        <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden pb-4 pt-2 border-t border-outline flex-col gap-2">
+          <a href="../home/CineBookHome.html" class="px-3 py-2 rounded-sm text-label-lg text-on-surface-muted hover:text-on-surface">Home</a>
+          <a href="../movies/CineBookMovies.html" class="px-3 py-2 rounded-sm text-label-lg text-on-surface-muted hover:text-on-surface">Movies</a>
+          <a href="../showtimes/MidnightHarbourShowtimes.html" class="px-3 py-2 rounded-sm text-label-lg text-on-surface-muted hover:text-on-surface">Theatres</a>
+          <a href="../auth/CineBookAuth.html" class="mt-2 w-full py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg text-center">Login / Sign Up</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-12">
+
+        <!-- Hero Banner -->
+        <section aria-label="About CineBook hero" class="relative rounded-xl overflow-hidden border border-outline shadow-[0_12px_32px_rgba(0,0,0,0.45)]">
+          <div class="px-6 py-12 sm:px-12 sm:py-16 flex flex-col items-start gap-4 relative" style="background: linear-gradient(135deg, #1E293B 0%, #0F1117 55%, #330D12 100%);">
+            <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-primary-container border border-primary/60 text-on-primary-container uppercase tracking-wider">
+              Cinema Ticketing &amp; Theatre Platform
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+              About <span class="text-on-primary-container">CineBook</span>
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted max-w-2xl text-pretty">
+              Built for moviegoers who want effortless seat selection and for theatre partners who need clear, real-time showtime and box-office control.
+            </p>
+          </div>
+        </section>
+
+        <!-- Who We Are Section -->
+        <section aria-label="Who we are" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Who we are</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+              CineBook is an online movie ticket booking and theatre management platform designed around speed, clarity, and comfort. Whether you are reserving front-row seats for a midnight premiere in Chennai or managing multi-screen schedules across five cities, CineBook brings discovery, showtime filtering, live seat maps, and instant e-tickets together in one unified dark-mode experience.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="aspect-[16/10] rounded-xl border border-outline-strong p-6 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.35)]" style="background: linear-gradient(145deg, #330D12 0%, #181B24 55%, #1E293B 100%);">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container uppercase tracking-wider">5 Cities · 64 Theatres</span>
+                <span class="material-symbols-outlined text-[24px] text-on-primary-container" aria-hidden="true">movie_filter</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Every screen, one pass.</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">From local single screens to Dolby Atmos multiplexes.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- What We Offer Section (5 Feature Cards) -->
+        <section aria-label="What we offer" class="flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">What we offer</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Tools crafted for audiences, multiplex owners, and platform administrators.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <span class="w-10 h-10 rounded-md bg-primary-container border border-primary/60 text-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Browse Movies</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Filter Now Showing and Coming Soon titles by city, language, genre, and format.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <span class="w-10 h-10 rounded-md bg-primary-container border border-primary/60 text-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_seat</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Easy Seat Selection</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Interactive A–J auditorium maps with Silver, Gold, and Premium rupee tiers.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <span class="w-10 h-10 rounded-md bg-primary-container border border-primary/60 text-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">theaters</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Theatre Management</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Owners schedule shows, track occupancy, and update screen capacity in real time.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <span class="w-10 h-10 rounded-md bg-primary-container border border-primary/60 text-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Admin Control</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Approve partner theatres, manage movie catalogs, and monitor platform revenue.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+              <span class="w-10 h-10 rounded-md bg-primary-container border border-primary/60 text-on-primary-container inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Secure Demo Payment</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Simulated UPI, Card, and Net Banking checkout with instant QR ticket passes.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works Section (4 Numbered Steps) -->
+        <section aria-label="How it works" class="flex flex-col gap-6">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">How it works</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center tabular-nums">1</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Choose a movie</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Explore Now Showing titles, read synopses, and check ratings.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center tabular-nums">2</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pick a show</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Select your preferred city, theatre, date, format, and showtime.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center tabular-nums">3</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Select seats</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tap available seats on the live auditorium map with instant ₹ totals.</p>
+            </div>
+
+            <div class="bg-surface-container border border-outline rounded-lg p-5 flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md w-8 h-8 rounded-full bg-primary text-on-primary inline-flex items-center justify-center tabular-nums">4</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pay and get your ticket</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Complete demo checkout and receive your scannable QR e-ticket.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Demo Note + CTA -->
+        <section aria-label="Book your ticket" class="bg-surface-container border border-outline rounded-xl p-8 flex flex-col items-center text-center gap-4">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+            CineBook is a demo project with simulated payments.
+          </p>
+          <!-- COMPONENT: button-primary -->
+          <a href="../movies/CineBookMovies.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Book your ticket now</span>
+          </a>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer (Same Shell as Home) -->
+    <footer class="bg-surface-container border-t border-outline mt-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M10 8l6 4-6 4V8Z" fill="currentColor"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CineBook</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Curated cinema ticketing &amp; theatre management across India.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6">
+            <a href="#" aria-current="page" data-design-text-token="body-md" class="text-body-md text-on-surface font-label transition-colors duration-state-change">About</a>
+            <a href="#contact" data-design-text-token="body-md" class="text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Contact</a>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-3">
+              <a href="#instagram" aria-label="CineBook on Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
+              <a href="#x" aria-label="CineBook on X" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.6-8.69L1.5 2h6.71l4.64 6.13L18.244 2Zm-1.15 18h1.8L7.23 3.9H5.3L17.094 20Z"></path>
+                </svg>
+              </a>
+              <a href="#youtube" aria-label="CineBook on YouTube" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">© 2026 CineBook Entertainment Pvt. Ltd. All rights reserved.</p>
+          <a href="../auth/CineBookAuth.html" data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted hover:text-primary underline underline-offset-4 transition-colors duration-state-change">Theatre Owner / Admin Login</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          drawer.classList.toggle('flex', !isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

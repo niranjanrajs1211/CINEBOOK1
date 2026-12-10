@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Find movie showtimes and theatres near you on CineBook.">
+  <title>Showtimes — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/showtimes.css?v=2">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="showtimes-main">
+    <section class="selected-movie-band" id="selected-movie-band" hidden aria-label="Selected movie">
+      <div class="container selected-movie-content">
+        <div class="selected-movie-info">
+          <img class="selected-movie-poster" id="selected-movie-poster" alt="">
+          <div class="selected-movie-copy">
+            <div class="selected-movie-title-row">
+              <h1 id="selected-movie-title"></h1>
+              <span class="selected-movie-rating" id="selected-movie-rating"></span>
+            </div>
+            <p class="selected-movie-meta" id="selected-movie-meta"></p>
+          </div>
+        </div>
+        <a class="movie-details-link" id="movie-details-link" href="#">Movie Details</a>
+      </div>
+    </section>
+
+    <section class="showtime-controls" id="showtime-controls" hidden aria-label="Date and showtime filters">
+      <div class="container showtime-controls-inner">
+        <div class="date-strip" id="date-strip" role="group" aria-label="Select a show date"></div>
+        <div class="showtime-filters">
+          <div class="filter-chip-group" role="group" aria-label="Filter by time of day">
+            <span class="filter-label">Time:</span>
+            <button type="button" class="filter-chip is-selected" data-time="all" aria-pressed="true">All Times</button>
+            <button type="button" class="filter-chip" data-time="morning" aria-pressed="false">Morning</button>
+            <button type="button" class="filter-chip" data-time="afternoon" aria-pressed="false">Afternoon</button>
+            <button type="button" class="filter-chip" data-time="evening" aria-pressed="false">Evening</button>
+            <button type="button" class="filter-chip" data-time="night" aria-pressed="false">Night</button>
+          </div>
+          <div class="filter-chip-group" role="group" aria-label="Filter by format">
+            <span class="filter-label">Format:</span>
+            <button type="button" class="filter-chip is-selected" data-format="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-format="2D" aria-pressed="false">2D</button>
+            <button type="button" class="filter-chip" data-format="3D" aria-pressed="false">3D</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container theatre-showtimes-section" id="theatres-list" hidden aria-label="Theatres and showtimes">
+      <div class="showtimes-results-heading">
+        <p id="showtimes-summary" aria-live="polite"></p>
+        <span class="results-hint">Choose an available showtime to select seats</span>
+      </div>
+      <div class="theatre-showtimes-list" id="theatre-showtimes-list"></div>
+      <div class="showtimes-empty" id="showtimes-empty" hidden>
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h2>No showtimes found</h2>
+        <p>Try another date or adjust the time and format filters.</p>
+      </div>
+    </section>
+
+    <section class="showtimes-not-found container" id="movie-not-found" hidden aria-labelledby="showtimes-not-found-title">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h1 id="showtimes-not-found-title">Movie not found</h1>
+      <p>Choose a movie before browsing showtimes.</p>
+      <a class="button" href="movies.html">Browse movies</a>
+    </section>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <script src="../js/data.js?v=2"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/showtimes.js?v=2"></script>
+</body>
+</html>

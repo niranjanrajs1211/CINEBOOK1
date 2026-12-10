@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Choose seats for your CineBook movie show.">
+  <title>Select Seats — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/seat-selection.css">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="seat-selection-main">
+    <div class="container seat-selection-content">
+      <a class="seat-back-link" id="back-to-showtimes" href="movies.html">← <span>Back to showtimes</span></a>
+
+      <section class="seat-show-header" id="seat-show-header" hidden aria-labelledby="seat-movie-title">
+        <img class="seat-movie-poster" id="seat-movie-poster" alt="">
+        <div class="seat-movie-copy">
+          <p class="eyebrow">Choose your seats</p>
+          <h1 id="seat-movie-title"></h1>
+          <p id="seat-show-details"></p>
+        </div>
+      </section>
+
+      <div class="seat-booking-grid" id="seat-booking-grid" hidden>
+        <section class="seat-map-card" aria-labelledby="seat-map-title">
+          <div class="seat-map-heading">
+            <div>
+              <h2 id="seat-map-title">Select Seats</h2>
+              <p>Choose up to 8 seats for this show.</p>
+            </div>
+            <span class="screen-label" id="screen-label"></span>
+          </div>
+
+          <div class="screen-stage" aria-label="Screen, front of auditorium">
+            <span class="screen-glow"></span>
+            <span>SCREEN THIS WAY</span>
+          </div>
+
+          <div class="seat-map-scroll">
+            <div class="seat-map" id="seat-map" role="group" aria-label="Available seats"></div>
+          </div>
+
+          <div class="seat-legend" aria-label="Seat legend">
+            <span><i class="legend-seat legend-standard" aria-hidden="true"></i> Standard</span>
+            <span><i class="legend-seat legend-premium" aria-hidden="true"></i> Premium</span>
+            <span><i class="legend-seat legend-recliner" aria-hidden="true"></i> Recliner</span>
+            <span><i class="legend-seat legend-selected" aria-hidden="true"></i> Selected</span>
+            <span><i class="legend-seat legend-booked" aria-hidden="true"></i> Unavailable</span>
+          </div>
+          <p class="seat-map-message" id="seat-map-message" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <aside class="seat-summary-card" aria-labelledby="seat-summary-title">
+          <h2 id="seat-summary-title">Booking Summary</h2>
+          <div class="seat-summary-movie">
+            <strong id="summary-movie-title"></strong>
+            <span id="summary-theatre"></span>
+            <span id="summary-date-time"></span>
+          </div>
+          <div class="seat-summary-selection">
+            <span>Selected seats</span>
+            <strong id="selected-seat-label">None selected</strong>
+          </div>
+          <div class="seat-summary-total">
+            <span>Ticket total</span>
+            <strong id="selected-seat-total">₹0</strong>
+          </div>
+          <p class="seat-summary-note">Convenience fee and any coupon discount are shown on the payment page.</p>
+          <button class="button seat-continue-button" id="continue-to-payment" type="button" disabled>
+            Continue to payment
+          </button>
+          <p class="seat-selection-error" id="seat-selection-error" role="alert" hidden></p>
+        </aside>
+      </div>
+
+      <section class="seat-unavailable" id="seat-unavailable" hidden aria-live="polite">
+        <span class="seat-unavailable-icon" aria-hidden="true">!</span>
+        <h1 id="seat-unavailable-title">Show unavailable</h1>
+        <p id="seat-unavailable-message">This show could not be found.</p>
+        <a class="button" id="browse-showtimes" href="movies.html">Browse movies</a>
+      </section>
+    </div>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/seat-selection.js"></script>
+</body>
+</html>

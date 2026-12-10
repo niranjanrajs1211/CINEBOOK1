@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Review your CineBook order and complete demo payment.">
+  <title>Payment — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/payment.css">
+</head>
+<body class="payment-page">
+  <div data-cinebook-navbar hidden aria-hidden="true"></div>
+  <div data-cinebook-footer hidden aria-hidden="true"></div>
+
+  <div class="checkout-layout">
+    <header class="checkout-header">
+      <div class="checkout-header-inner">
+        <div class="checkout-header-left">
+          <a class="checkout-back" id="back-to-seats" href="movies.html" aria-label="Back to seat selection">
+            <span aria-hidden="true">←</span>
+          </a>
+          <a class="checkout-brand" href="../index.html" aria-label="CineBook home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M10 9.5 14.5 12 10 14.5v-5Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span>Cine<span class="brand-accent">Book</span></span>
+          </a>
+          <div class="checkout-title">
+            <svg class="checkout-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"></path>
+            </svg>
+            <span>Checkout &amp; Payment</span>
+          </div>
+        </div>
+        <div class="demo-payment-badge">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Demo payment, no real transaction</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="checkout-main">
+      <div class="payment-grid">
+        <section class="payment-options" aria-label="Payment options">
+          <div class="payment-card method-card">
+            <div class="payment-card-heading">
+              <h1>Select Payment Method</h1>
+              <p>Choose UPI, debit or credit card, or net banking to complete your booking.</p>
+            </div>
+
+            <div class="payment-tabs" role="tablist" aria-label="Payment method">
+              <button class="payment-tab is-active" id="tab-upi" type="button" role="tab" aria-selected="true" aria-controls="panel-upi" data-method="upi">
+                <svg class="payment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" stroke="currentColor" stroke-width="1.8"></path>
+                  <path d="M14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z" fill="currentColor"></path>
+                </svg>UPI
+              </button>
+              <button class="payment-tab" id="tab-card" type="button" role="tab" aria-selected="false" aria-controls="panel-card" data-method="card">
+                <svg class="payment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                  <path d="M3 10h18" stroke="currentColor" stroke-width="1.8"></path>
+                  <path d="M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>Card
+              </button>
+              <button class="payment-tab" id="tab-netbanking" type="button" role="tab" aria-selected="false" aria-controls="panel-netbanking" data-method="netbanking">
+                <svg class="payment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m3 9 9-5 9 5M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg><span>Net Banking</span>
+              </button>
+            </div>
+
+            <div class="payment-panel" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi">
+              <div class="payment-field">
+                <label for="upi-id">UPI ID / VPA</label>
+                <div class="upi-input-row">
+                  <input id="upi-id" type="text" autocomplete="off" placeholder="yourname@upi" aria-describedby="upi-id-error upi-status">
+                  <button class="button button-secondary" id="verify-upi" type="button">Verify</button>
+                </div>
+                <p class="field-error" id="upi-id-error" hidden></p>
+                <p class="field-status" id="upi-status" aria-live="polite"></p>
+              </div>
+              <div class="supported-apps">
+                <span>Supported apps:</span>
+                <span class="mini-badge">GPay</span>
+                <span class="mini-badge">PhonePe</span>
+                <span class="mini-badge">Paytm</span>
+                <span class="mini-badge">BHIM</span>
+              </div>
+            </div>
+
+            <div class="payment-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+              <div class="payment-field">
+                <label for="card-number">Card Number</label>
+                <input id="card-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" aria-describedby="card-number-error">
+                <p class="field-error" id="card-number-error" hidden></p>
+              </div>
+              <div class="payment-field">
+                <label for="card-name">Name on Card</label>
+                <input id="card-name" type="text" autocomplete="cc-name" placeholder="Full name as printed on card" aria-describedby="card-name-error">
+                <p class="field-error" id="card-name-error" hidden></p>
+              </div>
+              <div class="card-detail-row">
+                <div class="payment-field">
+                  <label for="card-expiry">Expiry (MM/YY)</label>
+                  <input id="card-expiry" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" aria-describedby="card-expiry-error">
+                  <p class="field-error" id="card-expiry-error" hidden></p>
+                </div>
+                <div class="payment-field">
+                  <label for="card-cvv">CVV</label>
+                  <input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="•••" aria-describedby="card-cvv-error">
+                  <p class="field-error" id="card-cvv-error" hidden></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="payment-panel" id="panel-netbanking" role="tabpanel" aria-labelledby="tab-netbanking" hidden>
+              <fieldset class="bank-fieldset">
+                <legend>Select Your Bank</legend>
+                <div class="bank-options" role="radiogroup" aria-label="Popular banks">
+                  <button class="bank-option" type="button" role="radio" aria-checked="false" data-bank="HDFC Bank">HDFC Bank</button>
+                  <button class="bank-option" type="button" role="radio" aria-checked="false" data-bank="ICICI Bank">ICICI Bank</button>
+                  <button class="bank-option" type="button" role="radio" aria-checked="false" data-bank="State Bank of India">State Bank of India</button>
+                  <button class="bank-option" type="button" role="radio" aria-checked="false" data-bank="Axis Bank">Axis Bank</button>
+                  <button class="bank-option" type="button" role="radio" aria-checked="false" data-bank="Kotak Bank">Kotak Bank</button>
+                  <button class="bank-option" type="button" role="radio" aria-checked="false" data-bank="Yes Bank">Yes Bank</button>
+                </div>
+                <p class="field-error" id="bank-error" hidden></p>
+              </fieldset>
+            </div>
+          </div>
+
+          <div class="payment-card coupon-card">
+            <label class="coupon-heading" for="coupon-code">Have a Coupon Code?</label>
+            <div class="coupon-entry">
+              <input id="coupon-code" type="text" autocomplete="off" placeholder="Enter promo code (e.g. CINE50)" aria-describedby="coupon-feedback">
+              <button class="button button-secondary" id="apply-coupon" type="button">Apply</button>
+            </div>
+            <p class="coupon-feedback" id="coupon-feedback" role="status" hidden></p>
+            <p class="coupon-hint">Try <strong>CINE50</strong> for ₹50 off or <strong>FIRST10</strong> for 10% off.</p>
+          </div>
+        </section>
+
+        <aside class="payment-card order-card" aria-label="Order summary">
+          <h2>Order Summary</h2>
+          <div class="order-movie">
+            <img class="order-poster" id="order-poster" alt="">
+            <div class="order-movie-info">
+              <h3 id="order-movie-title"></h3>
+              <p id="order-theatre"></p>
+              <p id="order-date-time"></p>
+              <div class="order-tags">
+                <span class="order-tag order-seats" id="order-seats"></span>
+                <span class="order-tag" id="order-format"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span id="ticket-price-label">Ticket Price</span>
+              <strong id="ticket-price"></strong>
+            </div>
+            <div class="price-row">
+              <span>Convenience Fee</span>
+              <strong id="convenience-fee"></strong>
+            </div>
+            <div class="price-row discount-row" id="discount-row" hidden>
+              <span id="discount-label"></span>
+              <strong id="discount-amount"></strong>
+            </div>
+          </div>
+
+          <div class="total-row">
+            <span>Total Payable</span>
+            <strong id="total-payable"></strong>
+          </div>
+
+          <button class="button pay-button" id="pay-now" type="button">
+            <span class="pay-lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="10" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8"></path>
+              </svg>
+            </span>
+            <span id="pay-label">Pay</span>
+          </button>
+          <p class="processing-status" id="processing-status" role="status" aria-live="polite" hidden></p>
+
+          <div class="payment-failure" id="payment-failure" role="alert" hidden>
+            <p>The demo payment was declined. No amount was charged and your seats are still available.</p>
+            <button class="button button-secondary" id="try-again" type="button">Try again</button>
+          </div>
+          <div class="seat-conflict" id="seat-conflict" role="alert" hidden>
+            <p>One or more selected seats have just been booked. Choose different seats to continue.</p>
+            <a class="button button-secondary" id="choose-seats" href="movies.html">Choose seats</a>
+          </div>
+
+          <p class="demo-note">Demo payment, no real transaction</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/payment.js"></script>
+</body>
+</html>

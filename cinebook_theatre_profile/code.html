@@ -1,0 +1,467 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Theatre Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (Same Shell as Owner Dashboard) -->
+    <aside id="owner-sidebar" aria-label="Theatre Owner navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface-container border-r border-outline min-h-[1024px] p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <!-- Logo -->
+        <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight leading-none">Cine<span class="text-on-primary-container">Book</span></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider mt-1">Owner Portal</span>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-1.5">
+          <a href="../owner-dashboard/OwnerDashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../owner-dashboard/OwnerDashboard.html#manage-shows" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">theaters</span>
+            <span>Manage Shows</span>
+          </a>
+          <a href="../owner-dashboard/OwnerDashboard.html#recent-bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            <span>Bookings</span>
+          </a>
+          <a href="../owner-dashboard/OwnerDashboard.html#analytics-charts" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+            <span>Revenue</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            <span>Theatre Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="pt-6 border-t border-outline">
+        <a href="../auth/CineBookAuth.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-surface-container border-b border-outline px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle sidebar menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Welcome, Karthik Subramanian</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Manage your theatre profile, screens, and amenities</p>
+          </div>
+        </div>
+
+        <div id="save-toast" role="status" class="hidden items-center gap-2 px-3.5 py-1.5 rounded-full bg-success-container border border-outline text-on-success-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile updated</span>
+        </div>
+      </header>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-owner-nav" aria-label="Mobile Theatre Owner navigation" class="hidden lg:hidden bg-surface-container border-b border-outline px-4 py-3 flex-col gap-1">
+        <a href="../owner-dashboard/OwnerDashboard.html" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Dashboard</a>
+        <a href="../owner-dashboard/OwnerDashboard.html#manage-shows" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Manage Shows</a>
+        <a href="../owner-dashboard/OwnerDashboard.html#recent-bookings" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Bookings</a>
+        <a href="../owner-dashboard/OwnerDashboard.html#analytics-charts" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Revenue</a>
+        <a href="#" class="px-3 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg">Theatre Profile</a>
+      </nav>
+
+      <!-- Main Profile Form Content -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-5xl w-full mx-auto">
+
+        <!-- Theatre Cover Banner Header -->
+        <section aria-label="Theatre cover" class="relative rounded-xl overflow-hidden border border-outline shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+          <div class="h-44 sm:h-52 w-full p-6 sm:p-8 flex flex-col justify-end relative" style="background: linear-gradient(135deg, #1E293B 0%, #0F1117 55%, #330D12 100%);">
+            <div class="flex flex-wrap items-end justify-between gap-4 relative z-10">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-primary-container">Verified Multiplex Partner</span>
+                <h2 id="banner-theatre-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Sathyam Cinemas, Royapettah</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Chennai · 4 Screens · 700 Total Seats</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-surface-container border border-outline-strong font-label text-label-md text-on-success-container">Active Listing</span>
+            </div>
+          </div>
+        </section>
+
+        <form id="theatre-profile-form" class="flex flex-col gap-6" novalidate>
+
+          <!-- Card 1: Theatre Details -->
+          <section aria-label="Theatre details" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-5">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline pb-3">Theatre Details</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="theatre-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Theatre Name</label>
+                <input id="theatre-name" type="text" value="Sathyam Cinemas, Royapettah" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="theatre-desc" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Description</label>
+                <textarea id="theatre-desc" rows="3" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">Flagship 4-screen multiplex in central Chennai featuring Dolby Atmos acoustics, recliner seating, and a gourmet foyer lounge.</textarea>
+              </div>
+
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="theatre-address" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Street Address</label>
+                <input id="theatre-address" type="text" value="8, Thiru Vi Ka Road, Royapettah" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="theatre-city" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">City</label>
+                <select id="theatre-city" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Chennai" selected>Chennai</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Delhi">Delhi</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="theatre-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Contact Number</label>
+                <input id="theatre-phone" type="tel" value="+91 44 4224 4224" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5 sm:col-span-2">
+                <label for="theatre-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Official Email</label>
+                <input id="theatre-email" type="email" value="operations@sathyamcinebook.in" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: Screens and Capacity -->
+          <section aria-label="Screens and capacity" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline pb-3">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Screens and Capacity</h3>
+              <button id="add-screen-btn" type="button" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-elevated border border-outline hover:border-primary font-label text-label-md text-on-surface transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Add Screen</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[460px]">
+                <thead>
+                  <tr class="border-b border-outline text-label-md text-on-surface-muted">
+                    <th class="py-2.5 pr-4 font-label">Screen Name</th>
+                    <th class="py-2.5 px-4 font-label">Seat Capacity</th>
+                    <th class="py-2.5 pl-4 font-label text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="screens-tbody" class="divide-y divide-outline text-body-md">
+                  <tr>
+                    <td class="py-3 pr-4">
+                      <input type="text" value="Screen 1 — Main Auditorium" aria-label="Screen 1 name" class="w-full rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 px-4">
+                      <input type="number" value="240" aria-label="Screen 1 capacity" class="w-28 rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 pl-4 text-right">
+                      <button type="button" class="remove-screen-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Remove Screen 1">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4">
+                      <input type="text" value="Screen 2 — Dolby Atmos" aria-label="Screen 2 name" class="w-full rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 px-4">
+                      <input type="number" value="180" aria-label="Screen 2 capacity" class="w-28 rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 pl-4 text-right">
+                      <button type="button" class="remove-screen-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Remove Screen 2">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4">
+                      <input type="text" value="Screen 3 — 3D Laser" aria-label="Screen 3 name" class="w-full rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 px-4">
+                      <input type="number" value="160" aria-label="Screen 3 capacity" class="w-28 rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 pl-4 text-right">
+                      <button type="button" class="remove-screen-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Remove Screen 3">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4">
+                      <input type="text" value="Screen 4 — Gold Recliner" aria-label="Screen 4 name" class="w-full rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 px-4">
+                      <input type="number" value="120" aria-label="Screen 4 capacity" class="w-28 rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                    </td>
+                    <td class="py-3 pl-4 text-right">
+                      <button type="button" class="remove-screen-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Remove Screen 4">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Card 3: Amenities (Checkbox Chips) -->
+          <section aria-label="Theatre amenities" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-4">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline pb-3">Amenities</h3>
+
+            <div class="flex flex-wrap gap-3">
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary-container border border-primary/60 text-on-primary-container cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Parking</span>
+              </label>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary-container border border-primary/60 text-on-primary-container cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Food Court</span>
+              </label>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary-container border border-primary/60 text-on-primary-container cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Wheelchair Access</span>
+              </label>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary-container border border-primary/60 text-on-primary-container cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Dolby Sound</span>
+              </label>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-elevated border border-outline text-on-surface cursor-pointer">
+                <input type="checkbox" class="rounded-sm bg-surface border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Recliner Seats</span>
+              </label>
+              <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-primary-container border border-primary/60 text-on-primary-container cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Air Conditioning</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Card 4: Theatre Photos Upload Area -->
+          <section aria-label="Theatre photos" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-4">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline pb-3">Theatre Photos</h3>
+
+            <label for="photo-upload" class="flex flex-col items-center justify-center gap-2 p-8 rounded-lg border-2 border-dashed border-outline-strong bg-surface-elevated/50 hover:border-primary cursor-pointer transition-colors text-center">
+              <span class="material-symbols-outlined text-[32px] text-on-primary-container" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Drop theatre photos here or click to browse</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">PNG, JPG up to 5 MB · Recommended 16:9 auditorium or foyer shots</span>
+              <input id="photo-upload" type="file" accept="image/*" multiple class="sr-only">
+            </label>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+              <div class="h-24 rounded-md border border-outline-strong p-3 flex items-end" style="background: linear-gradient(145deg, #1E293B 0%, #0F1117 100%);">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Main Foyer Lounge</span>
+              </div>
+              <div class="h-24 rounded-md border border-outline-strong p-3 flex items-end" style="background: linear-gradient(145deg, #330D12 0%, #0F1117 100%);">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Screen 2 Atmos Hall</span>
+              </div>
+              <div class="h-24 rounded-md border border-outline-strong p-3 flex items-end" style="background: linear-gradient(145deg, #232734 0%, #181B24 100%);">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Concession Counter</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Form Action Buttons -->
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2 pb-6">
+            <a href="../owner-dashboard/OwnerDashboard.html" data-design-text-token="label-lg" class="px-5 py-3 rounded-md bg-surface-container border border-outline text-on-surface hover:border-outline-strong font-label text-label-lg transition-colors">
+              Cancel
+            </a>
+            <!-- COMPONENT: button-primary -->
+            <button id="save-profile-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Changes</span>
+            </button>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+      var mobileNav = document.getElementById('mobile-owner-nav');
+      mobileBtn.addEventListener('click', function () {
+        var open = !mobileNav.classList.contains('hidden');
+        if (open) {
+          mobileNav.classList.add('hidden');
+          mobileNav.classList.remove('flex');
+        } else {
+          mobileNav.classList.remove('hidden');
+          mobileNav.classList.add('flex');
+        }
+      });
+
+      var screensBody = document.getElementById('screens-tbody');
+      var screenCounter = 4;
+
+      function bindRemoveButtons() {
+        screensBody.querySelectorAll('.remove-screen-btn').forEach(function (btn) {
+          btn.onclick = function () {
+            var row = btn.closest('tr');
+            if (row && screensBody.children.length > 1) row.remove();
+          };
+        });
+      }
+      bindRemoveButtons();
+
+      document.getElementById('add-screen-btn').addEventListener('click', function () {
+        screenCounter += 1;
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="py-3 pr-4"><input type="text" value="Screen ' + screenCounter + '" aria-label="Screen ' + screenCounter + ' name" class="w-full rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary" /></td>' +
+          '<td class="py-3 px-4"><input type="number" value="150" aria-label="Screen ' + screenCounter + ' capacity" class="w-28 rounded-sm bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums px-3 py-1.5 focus:border-primary focus:ring-1 focus:ring-primary" /></td>' +
+          '<td class="py-3 pl-4 text-right"><button type="button" class="remove-screen-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Remove Screen ' + screenCounter + '"><span class="material-symbols-outlined text-[18px]">delete</span></button></td>';
+        screensBody.appendChild(tr);
+        bindRemoveButtons();
+      });
+
+      var saveToast = document.getElementById('save-toast');
+      var theatreNameInput = document.getElementById('theatre-name');
+      var bannerName = document.getElementById('banner-theatre-name');
+
+      document.getElementById('theatre-profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (theatreNameInput.value.trim()) {
+          bannerName.textContent = theatreNameInput.value.trim();
+        }
+        saveToast.classList.remove('hidden');
+        saveToast.classList.add('inline-flex');
+      });
+    })();
+  </script>
+
+
+</body></html>

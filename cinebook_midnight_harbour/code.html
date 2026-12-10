@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Midnight Harbour</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-surface-container/95 border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between gap-4">
+
+          <!-- Left: Logo + Primary Nav -->
+          <div class="flex items-center gap-8 shrink-0">
+            <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary shadow-sm group-hover:shadow-[0_0_16px_rgba(200,35,51,0.35)] transition-shadow duration-state-change">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                  <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Cine<span class="text-on-primary-container">Book</span></span>
+            </a>
+
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+              <a href="../home/CineBookHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Home</a>
+              <a href="../movies/CineBookMovies.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface border-b-2 border-primary py-5">Movies</a>
+              <a href="#theatres" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Theatres</a>
+            </nav>
+          </div>
+
+          <!-- Center: Wide Search Bar (Desktop) -->
+          <div class="hidden lg:flex flex-1 max-w-md mx-2">
+            <!-- COMPONENT: searchbar-standard -->
+            <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full rounded-md bg-surface-elevated border border-outline focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-state-change" onsubmit="event.preventDefault();">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted pl-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="desktop-search" type="search" aria-label="Search movies, theatres" placeholder="Search movies, theatres" class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 py-2 pl-2.5 pr-10">
+              <button type="submit" aria-label="Submit search" class="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: City Picker + Login/Sign Up + Mobile Menu -->
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none" aria-hidden="true">location_on</span>
+              <label for="city-select" class="sr-only">Select City</label>
+              <select id="city-select" aria-label="Select City" class="appearance-none rounded-md bg-surface-elevated border border-outline text-label-lg text-on-surface pl-9 pr-8 py-2 hover:border-outline-strong focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer transition-colors duration-state-change">
+                <option value="Chennai" selected>Chennai</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute right-2.5 pointer-events-none" aria-hidden="true">expand_more</span>
+            </div>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Login / Sign Up</span>
+            </button>
+
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary">
+              <span class="material-symbols-outlined text-[22px]">menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Search + Collapsible Nav -->
+        <div class="lg:hidden pb-3 pt-1">
+          <form role="search" class="relative flex items-center w-full rounded-md bg-surface-elevated border border-outline focus-within:border-primary" onsubmit="event.preventDefault();">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted pl-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="mobile-search" type="search" aria-label="Search movies, theatres" placeholder="Search movies, theatres" class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 py-2 pl-2.5 pr-4">
+          </form>
+        </div>
+
+        <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden md:hidden pb-4 pt-2 border-t border-outline flex-col gap-2">
+          <a href="../home/CineBookHome.html" class="px-3 py-2 rounded-sm text-label-lg text-on-surface-muted hover:text-on-surface">Home</a>
+          <a href="../movies/CineBookMovies.html" aria-current="page" class="px-3 py-2 rounded-sm text-label-lg text-on-surface bg-surface-elevated border-l-2 border-primary">Movies</a>
+          <a href="#theatres" class="px-3 py-2 rounded-sm text-label-lg text-on-surface-muted hover:text-on-surface">Theatres</a>
+          <button type="button" class="mt-2 w-full py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Login / Sign Up</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- Hero Backdrop Banner with Blurred Poster -->
+      <section aria-label="Movie overview" class="relative overflow-hidden border-b border-outline bg-surface-container">
+        <!-- Blurred Ambient Poster Layer -->
+        <div aria-hidden="true" class="absolute inset-0 scale-110 blur-2xl opacity-50 pointer-events-none" style="background: radial-gradient(circle at 22% 45%, rgba(200, 35, 51, 0.42) 0%, rgba(15, 17, 23, 0) 50%), linear-gradient(135deg, #1E293B 0%, #330D12 55%, #0F1117 100%);"></div>
+        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/50 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+
+            <!-- Left: Crisp Poster Card -->
+            <div class="md:col-span-4 lg:col-span-3 flex justify-center md:justify-start">
+              <div class="w-56 sm:w-64 md:w-full max-w-[280px] aspect-[2/3] rounded-md border border-outline-strong shadow-2xl p-6 flex flex-col justify-between overflow-hidden" style="background: linear-gradient(155deg, #1E293B 0%, #0F1117 65%, #330D12 100%);">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-full bg-primary-container border border-primary/60 text-on-primary-container text-label-md uppercase tracking-wider">Now Showing</span>
+                  <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-sm bg-surface/85 border border-outline text-label-md text-on-surface">UA</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface-muted uppercase tracking-wider">Arvind Subramanian</span>
+                  <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface leading-tight text-balance">MIDNIGHT HARBOUR</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Title, Metadata, Chips & CTAs -->
+            <div class="md:col-span-8 lg:col-span-9 flex flex-col gap-5">
+              <div class="flex flex-wrap items-center gap-3">
+                <!-- Rating Badge -->
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-outline-strong tabular-nums">
+                  <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">4.8 / 5</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">(12.4K votes)</span>
+                </span>
+
+                <!-- Format Chips -->
+                <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-sm bg-secondary-container border border-outline-strong text-on-secondary-container text-label-md">2D</span>
+                <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-sm bg-secondary-container border border-outline-strong text-on-secondary-container text-label-md">3D</span>
+              </div>
+
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Midnight Harbour</h1>
+
+              <!-- Genre Chips & Key Metadata -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-surface-elevated border border-outline text-label-md text-on-surface">Mystery</span>
+                <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-surface-elevated border border-outline text-label-md text-on-surface">Thriller</span>
+                <span class="text-on-surface-muted px-1" aria-hidden="true">·</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Tamil, English</span>
+                <span class="text-on-surface-muted px-1" aria-hidden="true">·</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface tabular-nums">2h 18m</span>
+                <span class="text-on-surface-muted px-1" aria-hidden="true">·</span>
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface-muted tabular-nums">Released 01 Dec 2026</span>
+              </div>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_24px_rgba(200,35,51,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Book Tickets</span>
+                </button>
+
+                <a href="#trailer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-surface-elevated border border-outline-strong text-on-surface font-label hover:border-primary hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Watch Trailer</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Jump Tabs -->
+      <div class="bg-surface-container border-b border-outline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Movie details sections" class="flex items-center gap-6 overflow-x-auto">
+            <a href="#synopsis" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface border-b-2 border-primary py-4 shrink-0">Synopsis</a>
+            <a href="#cast-crew" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-4 shrink-0 transition-colors">Cast &amp; Crew</a>
+            <a href="#trailer" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-4 shrink-0 transition-colors">Trailer</a>
+            <a href="#stills" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-4 shrink-0 transition-colors">Stills</a>
+            <a href="#reviews" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-4 shrink-0 transition-colors">Reviews</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Detail Sections Container -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-12">
+
+        <!-- Section 1: Synopsis -->
+        <section id="synopsis" aria-labelledby="synopsis-heading" class="flex flex-col gap-3 max-w-3xl">
+          <h2 id="synopsis-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Synopsis</h2>
+          <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-muted text-pretty leading-relaxed">
+            When a severe coastal cyclone cuts all communications at Ennore Port, veteran harbourmaster Rajan discovers an unmarked cargo vessel drifting into Berth 9 with a manifest from thirty years ago. Forced to work alongside a skeptical marine investigator, he has until dawn to untangle a buried maritime conspiracy before the tide—and the men behind it—erase every witness.
+          </p>
+        </section>
+
+        <!-- Section 2: Cast and Crew -->
+        <section id="cast-crew" aria-labelledby="cast-heading" class="flex flex-col gap-6 pt-8 border-t border-outline">
+          <h2 id="cast-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Cast &amp; Crew</h2>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-5">
+            <!-- Crew: Director -->
+            <div class="rounded-md bg-surface-container border border-outline p-4 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-primary-container border border-primary/50 flex items-center justify-center text-on-primary-container font-headline text-title-lg">AS</div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Arvind Subramanian</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-primary-container">Director</p>
+              </div>
+            </div>
+
+            <!-- Crew: Music -->
+            <div class="rounded-md bg-surface-container border border-outline p-4 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-primary-container border border-primary/50 flex items-center justify-center text-on-primary-container font-headline text-title-lg">KV</div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kalyan Varma</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-primary-container">Music</p>
+              </div>
+            </div>
+
+            <!-- Cast 1 -->
+            <div class="rounded-md bg-surface-container border border-outline p-4 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-secondary-container border border-outline-strong flex items-center justify-center text-on-secondary-container font-headline text-title-lg">VR</div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vikramaditya Rao</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">as Rajan</p>
+              </div>
+            </div>
+
+            <!-- Cast 2 -->
+            <div class="rounded-md bg-surface-container border border-outline p-4 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-secondary-container border border-outline-strong flex items-center justify-center text-on-secondary-container font-headline text-title-lg">MI</div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Meenakshi Iyer</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">as Inspector Kavya</p>
+              </div>
+            </div>
+
+            <!-- Cast 3 -->
+            <div class="rounded-md bg-surface-container border border-outline p-4 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-secondary-container border border-outline-strong flex items-center justify-center text-on-secondary-container font-headline text-title-lg">SP</div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Surya Prakash</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">as Capt. Devraj</p>
+              </div>
+            </div>
+
+            <!-- Cast 4 -->
+            <div class="rounded-md bg-surface-container border border-outline p-4 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-full bg-secondary-container border border-outline-strong flex items-center justify-center text-on-secondary-container font-headline text-title-lg">NN</div>
+              <div class="flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nandini Nair</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">as Dr. Shalini</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Trailer + Section 4: Stills -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 border-t border-outline">
+
+          <!-- Trailer Video Placeholder -->
+          <section id="trailer" aria-labelledby="trailer-heading" class="lg:col-span-6 flex flex-col gap-4">
+            <h2 id="trailer-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Trailer</h2>
+            <div class="relative aspect-video rounded-md border border-outline-strong overflow-hidden flex flex-col items-center justify-center p-6 group cursor-pointer" style="background: radial-gradient(circle at 50% 45%, rgba(200, 35, 51, 0.25) 0%, rgba(15, 17, 23, 0) 60%), linear-gradient(145deg, #1E293B 0%, #0F1117 70%, #330D12 100%);">
+              <button type="button" aria-label="Play Midnight Harbour trailer" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary text-on-primary shadow-xl group-hover:scale-105 group-hover:bg-primary-hover transition-all duration-state-change">
+                <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+              <div class="mt-4 text-center">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Official Theatrical Trailer</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted tabular-nums">02:14 · 4K Dolby Atmos</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Stills Gallery Strip -->
+          <section id="stills" aria-labelledby="stills-heading" class="lg:col-span-6 flex flex-col gap-4">
+            <h2 id="stills-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Stills</h2>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="aspect-video rounded-md border border-outline p-3 flex items-end overflow-hidden" style="background: linear-gradient(135deg, #1E293B 0%, #0F1117 65%, #330D12 100%);">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">01 · Cyclone Warning at Pier 7</span>
+              </div>
+              <div class="aspect-video rounded-md border border-outline p-3 flex items-end overflow-hidden" style="background: linear-gradient(135deg, #4A1219 0%, #181B24 65%, #0F1117 100%);">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">02 · The Lighthouse Ledger</span>
+              </div>
+              <div class="aspect-video rounded-md border border-outline p-3 flex items-end overflow-hidden" style="background: linear-gradient(135deg, #2B3040 0%, #232734 65%, #0F1117 100%);">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">03 · Dockyard Interrogation</span>
+              </div>
+              <div class="aspect-video rounded-md border border-outline p-3 flex items-end overflow-hidden" style="background: linear-gradient(135deg, #334155 0%, #181B24 65%, #330D12 100%);">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">04 · Dawn Over Ennore</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Section 5: Reviews + Rating Summary Bar -->
+        <section id="reviews" aria-labelledby="reviews-heading" class="flex flex-col gap-6 pt-8 border-t border-outline">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <h2 id="reviews-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Reviews</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted tabular-nums">Based on 12,480 verified ticket holders</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Rating Summary Bar -->
+            <div class="lg:col-span-4 rounded-md bg-surface-container border border-outline p-6 flex flex-col gap-5">
+              <div class="flex items-center gap-4">
+                <div class="flex flex-col">
+                  <span data-design-text-token="display-md" class="font-display text-display-md text-on-surface tabular-nums">4.8</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">out of 5.0</span>
+                </div>
+                <div class="flex items-center gap-1 text-primary">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">star_half</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface-muted w-8 tabular-nums">5★</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 78%;"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted w-10 text-right tabular-nums">78%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface-muted w-8 tabular-nums">4★</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 16%;"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted w-10 text-right tabular-nums">16%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface-muted w-8 tabular-nums">3★</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 4%;"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted w-10 text-right tabular-nums">4%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-md" class="text-label-md text-on-surface-muted w-8 tabular-nums">2★</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 2%;"></div>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted w-10 text-right tabular-nums">2%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review Cards -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <article class="rounded-md bg-surface-container border border-outline p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center font-label text-label-md text-on-surface">KR</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Karthik Raghavan</h3>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">05 Dec 2026 · Verified Booking</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-elevated border border-outline tabular-nums">
+                    <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                    <span data-design-text-token="label-md" class="text-label-md text-on-surface">5.0</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Tightly paced from the very first harbour siren. The sound design during the cyclone sequence in Atmos is worth the theatre ticket alone.
+                </p>
+              </article>
+
+              <article class="rounded-md bg-surface-container border border-outline p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center font-label text-label-md text-on-surface">DM</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Deepika Menon</h3>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">03 Dec 2026 · Verified Booking</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-elevated border border-outline tabular-nums">
+                    <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                    <span data-design-text-token="label-md" class="text-label-md text-on-surface">4.5</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Vikramaditya Rao and Meenakshi Iyer carry the investigation without melodrama. Smart writing that respects the audience.
+                </p>
+              </article>
+
+              <article class="rounded-md bg-surface-container border border-outline p-5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-surface-elevated border border-outline flex items-center justify-center font-label text-label-md text-on-surface">AS</span>
+                    <div>
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Anirudh Sen</h3>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">02 Dec 2026 · Verified Booking</p>
+                    </div>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-elevated border border-outline tabular-nums">
+                    <span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                    <span data-design-text-token="label-md" class="text-label-md text-on-surface">5.0</span>
+                  </span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted text-pretty">
+                  Kalyan Varma&#39;s background score gives every dockyard scene real weight. Easily one of the sharpest thrillers this year.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Sticky Book Tickets Bar on Scroll -->
+    <div class="sticky bottom-0 z-30 bg-surface-container/95 border-t border-outline shadow-2xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Midnight Harbour</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted tabular-nums">2h 18m · Tamil, English · Tickets from ₹220</span>
+        </div>
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Book Tickets</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer (Shared Shell) -->
+    <footer class="bg-surface-container border-t border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary text-on-primary">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M10 8l6 4-6 4V8Z" fill="currentColor"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CineBook</span>
+            </div>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Curated cinema ticketing &amp; theatre management across India.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-6">
+            <a href="#about" data-design-text-token="body-md" class="text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">About</a>
+            <a href="#contact" data-design-text-token="body-md" class="text-body-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Contact</a>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-3">
+              <a href="#instagram" aria-label="CineBook on Instagram" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
+              <a href="#x" aria-label="CineBook on X" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.55l-5.13-6.71L5.2 22H1.94l7.6-8.69L1.5 2h6.71l4.64 6.13L18.244 2Zm-1.15 18h1.8L7.23 3.9H5.3L17.094 20Z"></path>
+                </svg>
+              </a>
+              <a href="#youtube" aria-label="CineBook on YouTube" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-elevated border border-outline text-on-surface-muted hover:text-primary hover:border-primary transition-colors duration-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-outline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">© 2026 CineBook Entertainment Pvt. Ltd. All rights reserved.</p>
+          <a href="#admin-login" data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted hover:text-primary underline underline-offset-4 transition-colors duration-state-change">Theatre Owner / Admin Login</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const isOpen = !drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', isOpen);
+          drawer.classList.toggle('flex', !isOpen);
+          menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

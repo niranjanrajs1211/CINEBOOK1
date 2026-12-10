@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Browse approved CineBook theatres and their upcoming showtimes.">
+  <title>Theatres — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/theatres.css">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="theatres-main">
+    <div class="container theatres-content">
+      <header class="theatres-heading">
+        <p class="eyebrow">Find your next movie night</p>
+        <h1>Theatres near <span id="theatres-city">Chennai</span></h1>
+        <p>Explore approved theatres and the movies playing near you.</p>
+      </header>
+
+      <div class="theatres-results-heading">
+        <p id="theatres-count" aria-live="polite"></p>
+        <a class="theatres-browse-movies" href="movies.html">Browse all movies <span aria-hidden="true">→</span></a>
+      </div>
+
+      <section class="theatre-directory" id="theatre-directory" aria-label="Approved theatres"></section>
+
+      <section class="theatres-empty" id="theatres-empty" aria-live="polite" hidden>
+        <span class="theatres-empty-icon" aria-hidden="true">⌕</span>
+        <h2>No approved theatres in this city yet</h2>
+        <p>Try another city or browse movies to discover what's coming soon.</p>
+        <a class="button" href="movies.html">Browse movies</a>
+      </section>
+    </div>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theatres.js"></script>
+</body>
+</html>

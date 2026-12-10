@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — My Bookings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shared Shell) -->
+    <header class="sticky top-0 z-40 bg-surface-container border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="h-16 flex items-center justify-between gap-4">
+
+          <!-- Left: Logo + Primary Nav -->
+          <div class="flex items-center gap-8 shrink-0">
+            <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary shadow-sm group-hover:shadow-[0_0_16px_rgba(200,35,51,0.35)] transition-shadow duration-state-change">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                  <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Cine<span class="text-on-primary-container">Book</span></span>
+            </a>
+
+            <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-6">
+              <a href="../home/CineBookHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Home</a>
+              <a href="../movies/CineBookMovies.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Movies</a>
+              <a href="../showtimes/MidnightHarbourShowtimes.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5 transition-colors duration-state-change">Theatres</a>
+            </nav>
+          </div>
+
+          <!-- Center: Wide Search Bar (Desktop) -->
+          <div class="hidden lg:flex flex-1 max-w-md mx-2">
+            <!-- COMPONENT: searchbar-standard -->
+            <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full rounded-md bg-surface-elevated border border-outline focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors duration-state-change" onsubmit="event.preventDefault();">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted pl-3.5 pointer-events-none" aria-hidden="true">search</span>
+              <input id="desktop-search" type="search" aria-label="Search movies, theatres" placeholder="Search movies, theatres" class="w-full bg-transparent border-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 py-2 pl-2.5 pr-10">
+              <button type="submit" aria-label="Submit search" class="absolute right-2 inline-flex items-center justify-center w-7 h-7 rounded-sm text-on-surface-muted hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: City Picker + Account -->
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-primary absolute left-3 pointer-events-none" aria-hidden="true">location_on</span>
+              <label for="city-select" class="sr-only">Select City</label>
+              <select id="city-select" aria-label="Select City" class="appearance-none rounded-md bg-surface-elevated border border-outline text-label-lg text-on-surface pl-9 pr-8 py-2 hover:border-outline-strong focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer transition-colors duration-state-change">
+                <option value="Chennai" selected>Chennai</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Hyderabad">Hyderabad</option>
+              </select>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute right-2.5 pointer-events-none" aria-hidden="true">expand_more</span>
+            </div>
+
+            <a href="../auth/CineBookAuth.html" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-primary-container" aria-hidden="true">account_circle</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Arjun M.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-6">
+
+      <!-- Page Heading + Tabs + Empty State Preview Toggle -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline pb-5">
+        <div class="flex flex-col gap-3">
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">My Bookings</h1>
+          <div role="tablist" aria-label="Booking categories" class="flex items-center gap-2">
+            <button id="tab-upcoming" type="button" role="tab" aria-selected="true" data-tab="upcoming" class="booking-tab px-5 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+              Upcoming (2)
+            </button>
+            <button id="tab-past" type="button" role="tab" aria-selected="false" data-tab="past" class="booking-tab px-5 py-2 rounded-md bg-surface-container border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+              Past (2)
+            </button>
+          </div>
+        </div>
+
+        <button id="toggle-empty-btn" type="button" data-design-text-token="label-md" class="self-start sm:self-end px-3.5 py-2 rounded-md bg-surface-container border border-outline text-on-surface-muted hover:text-on-surface hover:border-outline-strong font-label text-label-md transition-colors">
+          Preview Empty State
+        </button>
+      </div>
+
+      <!-- Upcoming Bookings List -->
+      <section id="panel-upcoming" aria-label="Upcoming bookings" class="flex flex-col gap-4">
+
+        <!-- Upcoming Card 1 -->
+        <article class="booking-card bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-5" data-booking-id="CB-20261209-0042">
+          <div class="flex items-start gap-4 min-w-0">
+            <div class="w-20 aspect-[2/3] rounded-md border border-outline-strong p-2.5 flex items-end shrink-0 overflow-hidden" style="background: linear-gradient(155deg, #1E293B 0%, #0F1117 65%, #330D12 100%);">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">MIDNIGHT HARBOUR</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Midnight Harbour (3D)</h2>
+                <span class="status-badge px-2.5 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Confirmed</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Sathyam Cinemas, Royapettah · Screen 2</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-on-surface-muted tabular-nums">
+                <span>Tue, 09 Dec 2026 · 6:45 PM</span>
+                <span>Seats: <strong class="text-on-surface font-label">D5, D6</strong></span>
+                <span>ID: <strong class="text-on-surface font-label">CB-20261209-0042</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+            <a href="../confirmation/BookingConfirmation.html" data-design-text-token="label-lg" class="px-4 py-2.5 rounded-md bg-surface-elevated border border-outline-strong text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              View Ticket
+            </a>
+            <button type="button" data-cancel-trigger="CB-20261209-0042" data-design-text-token="label-lg" class="cancel-btn px-4 py-2.5 rounded-md bg-transparent border border-primary text-on-primary-container hover:bg-primary-container font-label text-label-lg transition-colors">
+              Cancel Booking
+            </button>
+          </div>
+        </article>
+
+        <!-- Upcoming Card 2 -->
+        <article class="booking-card bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-5" data-booking-id="CB-20261212-0118">
+          <div class="flex items-start gap-4 min-w-0">
+            <div class="w-20 aspect-[2/3] rounded-md border border-outline-strong p-2.5 flex items-end shrink-0 overflow-hidden" style="background: linear-gradient(155deg, #330D12 0%, #181B24 65%, #0F1117 100%);">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">CRIMSON SKYLINE</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Crimson Skyline (2D)</h2>
+                <span class="status-badge px-2.5 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Confirmed</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">PVR Palazzo, Vadapalani · Screen 4</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-on-surface-muted tabular-nums">
+                <span>Sat, 12 Dec 2026 · 9:15 PM</span>
+                <span>Seats: <strong class="text-on-surface font-label">H7, H8</strong></span>
+                <span>ID: <strong class="text-on-surface font-label">CB-20261212-0118</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+            <a href="../confirmation/BookingConfirmation.html" data-design-text-token="label-lg" class="px-4 py-2.5 rounded-md bg-surface-elevated border border-outline-strong text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              View Ticket
+            </a>
+            <button type="button" data-cancel-trigger="CB-20261212-0118" data-design-text-token="label-lg" class="cancel-btn px-4 py-2.5 rounded-md bg-transparent border border-primary text-on-primary-container hover:bg-primary-container font-label text-label-lg transition-colors">
+              Cancel Booking
+            </button>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Past Bookings List -->
+      <section id="panel-past" aria-label="Past bookings" class="hidden flex-col gap-4">
+
+        <!-- Past Card 1 (Completed) -->
+        <article class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="flex items-start gap-4 min-w-0">
+            <div class="w-20 aspect-[2/3] rounded-md border border-outline-strong p-2.5 flex items-end shrink-0 overflow-hidden" style="background: linear-gradient(155deg, #232734 0%, #0F1117 70%, #1E293B 100%);">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">ECHOES OF ARUVI</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Echoes of Aruvi (2D)</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">Completed</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Escape Cinemas, Express Avenue · Screen 1</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-on-surface-muted tabular-nums">
+                <span>Sun, 24 Nov 2026 · 4:30 PM</span>
+                <span>Seats: <strong class="text-on-surface font-label">F4, F5</strong></span>
+                <span>ID: <strong class="text-on-surface font-label">CB-20261124-0891</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="../confirmation/BookingConfirmation.html" data-design-text-token="label-lg" class="px-4 py-2.5 rounded-md bg-surface-elevated border border-outline-strong text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              View Ticket
+            </a>
+          </div>
+        </article>
+
+        <!-- Past Card 2 (Cancelled) -->
+        <article class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="flex items-start gap-4 min-w-0">
+            <div class="w-20 aspect-[2/3] rounded-md border border-outline-strong p-2.5 flex items-end shrink-0 overflow-hidden" style="background: linear-gradient(155deg, #1E293B 0%, #232734 65%, #0F1117 100%);">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">ORBIT ZERO</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Orbit Zero (3D)</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm">Cancelled</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">INOX Marina Mall, OMR · Screen 3</p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-sm text-on-surface-muted tabular-nums">
+                <span>Fri, 14 Nov 2026 · 7:00 PM</span>
+                <span>Seats: <strong class="text-on-surface font-label">E9, E10</strong></span>
+                <span>ID: <strong class="text-on-surface font-label">CB-20261114-0312</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="../confirmation/BookingConfirmation.html" data-design-text-token="label-lg" class="px-4 py-2.5 rounded-md bg-surface-elevated border border-outline-strong text-on-surface hover:border-primary font-label text-label-lg transition-colors">
+              View Ticket
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Empty State Example -->
+      <section id="empty-state" aria-label="No bookings" class="hidden flex-col items-center text-center gap-5 bg-surface-container border border-outline rounded-lg p-10 sm:p-14 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+        <!-- Custom SVG Ticket Illustration -->
+        <div class="w-24 h-24 rounded-full bg-surface-elevated border border-outline-strong flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-12 h-12 text-on-primary-container" fill="none" aria-hidden="true">
+            <path d="M10 20a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v6a5 5 0 0 0 0 10v8a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-8a5 5 0 0 0 0-10v-6Z" stroke="currentColor" stroke-width="2.5"></path>
+            <path d="M24 16v32" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"></path>
+            <path d="M34 28l9 4-9 4v-8Z" fill="currentColor"></path>
+          </svg>
+        </div>
+
+        <div class="flex flex-col gap-1.5 max-w-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No bookings to show</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Looks like you have no active movie reservations yet. Explore what&#39;s playing in Chennai and grab your seats.
+          </p>
+        </div>
+
+        <a href="../movies/CineBookMovies.html" data-design-text-token="label-lg" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_activity</span>
+          <span>Book your first movie</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer class="bg-surface-container border-t border-outline mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-6 text-body-sm text-on-surface-muted">
+          <a href="#" class="hover:text-on-surface transition-colors">About</a>
+          <a href="#" class="hover:text-on-surface transition-colors">Contact</a>
+          <a href="../auth/CineBookAuth.html" class="hover:text-on-surface transition-colors">Theatre Owner / Admin Login</a>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026 CineBook. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" class="hidden fixed inset-0 z-50 bg-surface/80 items-center justify-center p-4">
+    <div class="max-w-md w-full bg-surface-container border border-outline rounded-lg p-6 shadow-[0_16px_40px_rgba(0,0,0,0.55)] flex flex-col gap-5">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-full bg-primary-container border border-primary/60 text-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 id="cancel-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cancel Booking?</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Are you sure you want to cancel? Seats will be released.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-1">
+        <button id="keep-booking-btn" type="button" data-design-text-token="label-lg" class="px-4 py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong font-label text-label-lg transition-colors">
+          Keep Booking
+        </button>
+        <button id="confirm-cancel-btn" type="button" data-design-text-token="label-lg" class="px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.booking-tab');
+      var panelUpcoming = document.getElementById('panel-upcoming');
+      var panelPast = document.getElementById('panel-past');
+      var emptyState = document.getElementById('empty-state');
+      var toggleEmptyBtn = document.getElementById('toggle-empty-btn');
+      var showingEmpty = false;
+      var activeTab = 'upcoming';
+
+      function syncPanels() {
+        if (showingEmpty) {
+          panelUpcoming.classList.add('hidden');
+          panelUpcoming.classList.remove('flex');
+          panelPast.classList.add('hidden');
+          panelPast.classList.remove('flex');
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+          toggleEmptyBtn.textContent = 'Show Bookings';
+          return;
+        }
+        emptyState.classList.add('hidden');
+        emptyState.classList.remove('flex');
+        toggleEmptyBtn.textContent = 'Preview Empty State';
+        if (activeTab === 'upcoming') {
+          panelUpcoming.classList.remove('hidden');
+          panelUpcoming.classList.add('flex');
+          panelPast.classList.add('hidden');
+          panelPast.classList.remove('flex');
+        } else {
+          panelPast.classList.remove('hidden');
+          panelPast.classList.add('flex');
+          panelUpcoming.classList.add('hidden');
+          panelUpcoming.classList.remove('flex');
+        }
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          showingEmpty = false;
+          activeTab = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'booking-tab px-5 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change'
+              : 'booking-tab px-5 py-2 rounded-md bg-surface-container border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+          });
+          syncPanels();
+        });
+      });
+
+      toggleEmptyBtn.addEventListener('click', function () {
+        showingEmpty = !showingEmpty;
+        syncPanels();
+      });
+
+      var cancelModal = document.getElementById('cancel-modal');
+      var pendingBookingId = null;
+
+      document.querySelectorAll('.cancel-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pendingBookingId = btn.getAttribute('data-cancel-trigger');
+          cancelModal.classList.remove('hidden');
+          cancelModal.classList.add('flex');
+        });
+      });
+
+      document.getElementById('keep-booking-btn').addEventListener('click', function () {
+        cancelModal.classList.add('hidden');
+        cancelModal.classList.remove('flex');
+        pendingBookingId = null;
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', function () {
+        if (pendingBookingId) {
+          var card = document.querySelector('[data-booking-id="' + pendingBookingId + '"]');
+          if (card) {
+            var badge = card.querySelector('.status-badge');
+            badge.textContent = 'Cancelled';
+            badge.className = 'status-badge px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm';
+            var cancelBtn = card.querySelector('.cancel-btn');
+            if (cancelBtn) cancelBtn.remove();
+          }
+        }
+        cancelModal.classList.add('hidden');
+        cancelModal.classList.remove('flex');
+        pendingBookingId = null;
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar -->
+    <aside aria-label="Admin navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface-container border-r border-outline min-h-[1024px] p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <!-- Logo -->
+        <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary shadow-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight leading-none">Cine<span class="text-on-primary-container">Book</span></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wider mt-1">Admin Portal</span>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <nav class="flex flex-col gap-1.5">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="#manage-movies" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+            <span>Manage Movies</span>
+          </a>
+          <a href="#theatres" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">theaters</span>
+            <span>Theatres</span>
+          </a>
+          <a href="#users" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Users</span>
+          </a>
+          <a href="#all-bookings" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+            <span>All Bookings</span>
+          </a>
+          <a href="#revenue" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trending_up</span>
+            <span>Revenue</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="pt-6 border-t border-outline">
+        <a href="../auth/CineBookAuth.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-primary-container hover:bg-primary-container font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-30 bg-surface-container border-b border-outline px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-sidebar-btn" type="button" aria-label="Toggle sidebar menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary shrink-0">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Platform Administration</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">CineBook Network · Chennai, Mumbai, Delhi, Bengaluru, Hyderabad</p>
+          </div>
+        </div>
+
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-on-surface">
+          <span class="material-symbols-outlined text-[16px] text-on-primary-container" aria-hidden="true">shield_person</span>
+          <span>Super Admin</span>
+        </span>
+      </header>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-admin-nav" aria-label="Mobile Admin navigation" class="hidden lg:hidden bg-surface-container border-b border-outline px-4 py-3 flex-col gap-1">
+        <a href="#overview" class="px-3 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg">Overview</a>
+        <a href="#manage-movies" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Manage Movies</a>
+        <a href="#theatres" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Theatres</a>
+        <a href="#users" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">Users</a>
+        <a href="#all-bookings" class="px-3 py-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg">All Bookings</a>
+        <a href="../auth/CineBookAuth.html" class="px-3 py-2 rounded-sm text-on-primary-container font-label text-label-lg">Logout</a>
+      </nav>
+
+      <!-- Main Admin Content -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-7xl w-full mx-auto">
+
+        <!-- Overview: 5 Summary Cards -->
+        <section id="overview" aria-label="Platform summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
+          <div class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Movies</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">38</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Theatres</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">64</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Users</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">18,420</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Bookings</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">42,890</span>
+          </div>
+          <div class="bg-surface-container border border-outline rounded-lg p-5 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Revenue</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary-container tabular-nums">₹1.28 Cr</span>
+          </div>
+        </section>
+
+        <!-- Revenue Line Chart on Overview -->
+        <section id="revenue" aria-label="Platform revenue line chart" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Platform Revenue Trend</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gross ticket sales across all 5 cities (₹ Lakhs)</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-success-container border border-outline text-on-success-container tabular-nums">+18.4% MoM</span>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 760 200" class="w-full min-w-[520px] h-48" role="img" aria-label="Monthly revenue line chart">
+              <defs>
+                <linearGradient id="revAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C82333" stop-opacity="0.32"></stop>
+                  <stop offset="100%" stop-color="#C82333" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Gridlines -->
+              <line x1="40" y1="30" x2="730" y2="30" stroke="#2B3040" stroke-dasharray="4 4"></line>
+              <line x1="40" y1="80" x2="730" y2="80" stroke="#2B3040" stroke-dasharray="4 4"></line>
+              <line x1="40" y1="130" x2="730" y2="130" stroke="#2B3040" stroke-dasharray="4 4"></line>
+              <line x1="40" y1="170" x2="730" y2="170" stroke="#2B3040"></line>
+              <!-- Y-axis labels -->
+              <text x="8" y="34" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">₹30L</text>
+              <text x="8" y="84" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">₹20L</text>
+              <text x="8" y="134" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">₹10L</text>
+              <!-- Area -->
+              <path d="M 60 135 L 170 112 L 280 120 L 390 88 L 500 72 L 610 54 L 710 34 L 710 170 L 60 170 Z" fill="url(#revAreaGrad)"></path>
+              <!-- Line -->
+              <path d="M 60 135 L 170 112 L 280 120 L 390 88 L 500 72 L 610 54 L 710 34" fill="none" stroke="#C82333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              <!-- Data points -->
+              <circle cx="60" cy="135" r="4.5" fill="#FFFFFF" stroke="#C82333" stroke-width="2.5"></circle>
+              <circle cx="170" cy="112" r="4.5" fill="#FFFFFF" stroke="#C82333" stroke-width="2.5"></circle>
+              <circle cx="280" cy="120" r="4.5" fill="#FFFFFF" stroke="#C82333" stroke-width="2.5"></circle>
+              <circle cx="390" cy="88" r="4.5" fill="#FFFFFF" stroke="#C82333" stroke-width="2.5"></circle>
+              <circle cx="500" cy="72" r="4.5" fill="#FFFFFF" stroke="#C82333" stroke-width="2.5"></circle>
+              <circle cx="610" cy="54" r="4.5" fill="#FFFFFF" stroke="#C82333" stroke-width="2.5"></circle>
+              <circle cx="710" cy="34" r="5" fill="#FFFFFF" stroke="#C82333" stroke-width="3"></circle>
+              <!-- X-axis labels -->
+              <text x="50" y="190" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">Jun</text>
+              <text x="160" y="190" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">Jul</text>
+              <text x="270" y="190" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">Aug</text>
+              <text x="380" y="190" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">Sep</text>
+              <text x="490" y="190" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">Oct</text>
+              <text x="600" y="190" fill="#A8AEC0" font-size="11" font-family="Inter, sans-serif">Nov</text>
+              <text x="700" y="190" fill="#FFFFFF" font-size="11" font-weight="600" font-family="Inter, sans-serif">Dec</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Manage Movies Section -->
+        <section id="manage-movies" aria-label="Manage movies" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Manage Movies</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Publish, edit, or archive movie listings across CineBook.</p>
+            </div>
+            <button id="add-movie-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+              <span>+ Add Movie</span>
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-outline text-label-md text-on-surface-muted">
+                  <th class="py-3 pr-4 font-label">Poster</th>
+                  <th class="py-3 px-4 font-label">Title</th>
+                  <th class="py-3 px-4 font-label">Language</th>
+                  <th class="py-3 px-4 font-label">Genre</th>
+                  <th class="py-3 px-4 font-label">Status</th>
+                  <th class="py-3 pl-4 font-label text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline text-body-md">
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="w-10 aspect-[2/3] rounded-sm border border-outline-strong" style="background: linear-gradient(155deg, #1E293B 0%, #0F1117 65%, #330D12 100%);"></div>
+                  </td>
+                  <td class="py-3 px-4 font-title text-title-md text-on-surface">Midnight Harbour</td>
+                  <td class="py-3 px-4 text-on-surface-muted">Tamil, English</td>
+                  <td class="py-3 px-4 text-on-surface-muted">Mystery · Thriller</td>
+                  <td class="py-3 px-4">
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Now Showing</span>
+                  </td>
+                  <td class="py-3 pl-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" class="edit-movie-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-surface hover:border-primary inline-flex items-center justify-center" aria-label="Edit Midnight Harbour">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button type="button" class="delete-row-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Delete Midnight Harbour">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="w-10 aspect-[2/3] rounded-sm border border-outline-strong" style="background: linear-gradient(155deg, #330D12 0%, #181B24 65%, #0F1117 100%);"></div>
+                  </td>
+                  <td class="py-3 px-4 font-title text-title-md text-on-surface">Crimson Skyline</td>
+                  <td class="py-3 px-4 text-on-surface-muted">Hindi</td>
+                  <td class="py-3 px-4 text-on-surface-muted">Action · Drama</td>
+                  <td class="py-3 px-4">
+                    <span class="px-2.5 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Now Showing</span>
+                  </td>
+                  <td class="py-3 pl-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" class="edit-movie-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-surface hover:border-primary inline-flex items-center justify-center" aria-label="Edit Crimson Skyline">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button type="button" class="delete-row-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Delete Crimson Skyline">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4">
+                    <div class="w-10 aspect-[2/3] rounded-sm border border-outline-strong" style="background: linear-gradient(155deg, #232734 0%, #0F1117 70%, #1E293B 100%);"></div>
+                  </td>
+                  <td class="py-3 px-4 font-title text-title-md text-on-surface">Salt and Thunder</td>
+                  <td class="py-3 px-4 text-on-surface-muted">Telugu</td>
+                  <td class="py-3 px-4 text-on-surface-muted">Action · Thriller</td>
+                  <td class="py-3 px-4">
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">Coming Soon</span>
+                  </td>
+                  <td class="py-3 pl-4 text-right">
+                    <div class="inline-flex items-center gap-2">
+                      <button type="button" class="edit-movie-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-surface hover:border-primary inline-flex items-center justify-center" aria-label="Edit Salt and Thunder">
+                        <span class="material-symbols-outlined text-[18px]">edit</span>
+                      </button>
+                      <button type="button" class="delete-row-btn w-8 h-8 rounded-sm bg-surface-elevated border border-outline text-on-primary-container hover:border-primary inline-flex items-center justify-center" aria-label="Delete Salt and Thunder">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Theatres & Users Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+
+          <!-- Theatres Section -->
+          <section id="theatres" aria-label="Manage theatres" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-4">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Theatres</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[500px]">
+                <thead>
+                  <tr class="border-b border-outline text-label-md text-on-surface-muted">
+                    <th class="py-2.5 pr-3 font-label">Theatre</th>
+                    <th class="py-2.5 px-3 font-label">Owner</th>
+                    <th class="py-2.5 px-3 font-label">City</th>
+                    <th class="py-2.5 px-3 font-label">Status</th>
+                    <th class="py-2.5 pl-3 font-label text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline text-body-sm">
+                  <tr>
+                    <td class="py-3 pr-3 font-label text-on-surface">Sathyam Cinemas</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Karthik S.</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Chennai</td>
+                    <td class="py-3 px-3">
+                      <span class="theatre-badge px-2 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Approved</span>
+                    </td>
+                    <td class="py-3 pl-3 text-right">
+                      <button type="button" class="theatre-action-btn px-2.5 py-1 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm">Block</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-label text-on-surface">Metroplex Grand</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Rohan Desai</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Mumbai</td>
+                    <td class="py-3 px-3">
+                      <span class="theatre-badge px-2 py-0.5 rounded-full bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">Pending</span>
+                    </td>
+                    <td class="py-3 pl-3 text-right">
+                      <button type="button" class="theatre-action-btn px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm">Approve</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-label text-on-surface">Regal Screens</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Vikram Nair</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Bengaluru</td>
+                    <td class="py-3 px-3">
+                      <span class="theatre-badge px-2 py-0.5 rounded-full bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm">Blocked</span>
+                    </td>
+                    <td class="py-3 pl-3 text-right">
+                      <button type="button" class="theatre-action-btn px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm">Approve</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Users Section -->
+          <section id="users" aria-label="Manage users" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-4">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Users</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[500px]">
+                <thead>
+                  <tr class="border-b border-outline text-label-md text-on-surface-muted">
+                    <th class="py-2.5 pr-3 font-label">Name</th>
+                    <th class="py-2.5 px-3 font-label">Email</th>
+                    <th class="py-2.5 px-3 font-label">Role</th>
+                    <th class="py-2.5 px-3 font-label">Status</th>
+                    <th class="py-2.5 pl-3 font-label text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline text-body-sm">
+                  <tr>
+                    <td class="py-3 pr-3 font-label text-on-surface">Arjun Menon</td>
+                    <td class="py-3 px-3 text-on-surface-muted">arjun.m@mail.in</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Customer</td>
+                    <td class="py-3 px-3">
+                      <span class="user-badge px-2 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Active</span>
+                    </td>
+                    <td class="py-3 pl-3 text-right">
+                      <button type="button" class="user-action-btn px-2.5 py-1 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm">Block</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-label text-on-surface">Karthik S.</td>
+                    <td class="py-3 px-3 text-on-surface-muted">karthik@sathyam.in</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Owner</td>
+                    <td class="py-3 px-3">
+                      <span class="user-badge px-2 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm">Active</span>
+                    </td>
+                    <td class="py-3 pl-3 text-right">
+                      <button type="button" class="user-action-btn px-2.5 py-1 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm">Block</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 font-label text-on-surface">Meera Krishnan</td>
+                    <td class="py-3 px-3 text-on-surface-muted">meera.k@mail.in</td>
+                    <td class="py-3 px-3 text-on-surface-muted">Customer</td>
+                    <td class="py-3 px-3">
+                      <span class="user-badge px-2 py-0.5 rounded-full bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm">Blocked</span>
+                    </td>
+                    <td class="py-3 pl-3 text-right">
+                      <button type="button" class="user-action-btn px-2.5 py-1 rounded-sm bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm">Unblock</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- All Bookings Table with Search and Filter -->
+        <section id="all-bookings" aria-label="All bookings" class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">All Bookings</h2>
+            <div class="flex flex-wrap items-center gap-3">
+              <input id="booking-search" type="search" aria-label="Search bookings" placeholder="Search ID, user, or movie" class="rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+              <select id="booking-movie-filter" aria-label="Filter by movie" class="rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="all">All Movies</option>
+                <option value="Midnight Harbour">Midnight Harbour</option>
+                <option value="Crimson Skyline">Crimson Skyline</option>
+                <option value="Orbit Zero">Orbit Zero</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-outline text-label-md text-on-surface-muted">
+                  <th class="py-3 pr-4 font-label">Booking ID</th>
+                  <th class="py-3 px-4 font-label">User</th>
+                  <th class="py-3 px-4 font-label">Movie</th>
+                  <th class="py-3 px-4 font-label">Theatre</th>
+                  <th class="py-3 px-4 font-label">Amount</th>
+                  <th class="py-3 pl-4 font-label text-right">Date</th>
+                </tr>
+              </thead>
+              <tbody id="all-bookings-tbody" class="divide-y divide-outline text-body-md">
+                <tr data-movie="Midnight Harbour">
+                  <td class="py-3.5 pr-4 font-label text-on-primary-container tabular-nums">CB-20261209-0042</td>
+                  <td class="py-3.5 px-4 text-on-surface">Arjun Menon</td>
+                  <td class="py-3.5 px-4 text-on-surface">Midnight Harbour</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted">Sathyam Cinemas, Chennai</td>
+                  <td class="py-3.5 px-4 text-on-surface font-label tabular-nums">₹426</td>
+                  <td class="py-3.5 pl-4 text-right text-on-surface-muted tabular-nums">09 Dec 2026</td>
+                </tr>
+                <tr data-movie="Crimson Skyline">
+                  <td class="py-3.5 pr-4 font-label text-on-primary-container tabular-nums">CB-20261209-0041</td>
+                  <td class="py-3.5 px-4 text-on-surface">Divya Iyer</td>
+                  <td class="py-3.5 px-4 text-on-surface">Crimson Skyline</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted">PVR Palazzo, Chennai</td>
+                  <td class="py-3.5 px-4 text-on-surface font-label tabular-nums">₹540</td>
+                  <td class="py-3.5 pl-4 text-right text-on-surface-muted tabular-nums">09 Dec 2026</td>
+                </tr>
+                <tr data-movie="Orbit Zero">
+                  <td class="py-3.5 pr-4 font-label text-on-primary-container tabular-nums">CB-20261209-0039</td>
+                  <td class="py-3.5 px-4 text-on-surface">Siddharth Rao</td>
+                  <td class="py-3.5 px-4 text-on-surface">Orbit Zero</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted">INOX Garuda, Bengaluru</td>
+                  <td class="py-3.5 px-4 text-on-surface font-label tabular-nums">₹640</td>
+                  <td class="py-3.5 pl-4 text-right text-on-surface-muted tabular-nums">09 Dec 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Add / Edit Movie Modal Form -->
+  <div id="movie-modal" role="dialog" aria-modal="true" aria-labelledby="movie-modal-title" class="hidden fixed inset-0 z-50 bg-surface/80 items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-2xl w-full bg-surface-container border border-outline rounded-lg p-6 shadow-[0_16px_40px_rgba(0,0,0,0.55)] flex flex-col gap-5 my-8">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <h2 id="movie-modal-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Add New Movie</h2>
+        <button id="close-movie-modal" type="button" aria-label="Close modal" class="w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="movie-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+        <div class="flex flex-col gap-1 sm:col-span-2">
+          <label for="m-title" class="font-label text-label-md text-on-surface">Title</label>
+          <input id="m-title" type="text" placeholder="e.g. Midnight Harbour" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-lang" class="font-label text-label-md text-on-surface">Language</label>
+          <input id="m-lang" type="text" placeholder="Tamil, English" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-genre" class="font-label text-label-md text-on-surface">Genre</label>
+          <input id="m-genre" type="text" placeholder="Mystery, Thriller" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-format" class="font-label text-label-md text-on-surface">Format</label>
+          <select id="m-format" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+            <option>2D</option>
+            <option>3D</option>
+            <option>2D, 3D</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-duration" class="font-label text-label-md text-on-surface">Duration</label>
+          <input id="m-duration" type="text" placeholder="2h 18m" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-release" class="font-label text-label-md text-on-surface">Release Date</label>
+          <input id="m-release" type="date" value="2026-12-18" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-trailer" class="font-label text-label-md text-on-surface">Trailer Link</label>
+          <input id="m-trailer" type="url" placeholder="https://cinebook.in/trailers/..." class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1 sm:col-span-2">
+          <label for="m-synopsis" class="font-label text-label-md text-on-surface">Synopsis</label>
+          <textarea id="m-synopsis" rows="2" placeholder="Short plot summary..." class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-cast" class="font-label text-label-md text-on-surface">Cast</label>
+          <input id="m-cast" type="text" placeholder="Vikramaditya, Ananya Rao" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-crew" class="font-label text-label-md text-on-surface">Crew</label>
+          <input id="m-crew" type="text" placeholder="Dir: Arvind Subramanian" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface px-3.5 py-2 focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1 sm:col-span-2">
+          <label for="m-poster" class="font-label text-label-md text-on-surface">Poster Upload</label>
+          <input id="m-poster" type="file" accept="image/*" class="w-full rounded-md bg-surface-elevated border border-outline text-body-sm text-on-surface-muted p-2">
+        </div>
+
+        <div class="sm:col-span-2 flex items-center justify-end gap-3 pt-2 border-t border-outline">
+          <button id="cancel-movie-btn" type="button" class="px-4 py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Save Movie</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-sidebar-btn');
+      var mobileNav = document.getElementById('mobile-admin-nav');
+      mobileBtn.addEventListener('click', function () {
+        var open = !mobileNav.classList.contains('hidden');
+        if (open) {
+          mobileNav.classList.add('hidden');
+          mobileNav.classList.remove('flex');
+        } else {
+          mobileNav.classList.remove('hidden');
+          mobileNav.classList.add('flex');
+        }
+      });
+
+      var modal = document.getElementById('movie-modal');
+      var modalTitle = document.getElementById('movie-modal-title');
+      function openMovieModal(title) {
+        modalTitle.textContent = title;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeMovieModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('add-movie-btn').addEventListener('click', function () { openMovieModal('Add New Movie'); });
+      document.querySelectorAll('.edit-movie-btn').forEach(function (b) {
+        b.addEventListener('click', function () { openMovieModal('Edit Movie'); });
+      });
+      document.querySelectorAll('.delete-row-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var row = b.closest('tr');
+          if (row) row.remove();
+        });
+      });
+      document.getElementById('close-movie-modal').addEventListener('click', closeMovieModal);
+      document.getElementById('cancel-movie-btn').addEventListener('click', closeMovieModal);
+      document.getElementById('movie-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeMovieModal();
+      });
+
+      document.querySelectorAll('.theatre-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          var badge = row.querySelector('.theatre-badge');
+          if (btn.textContent.trim() === 'Approve') {
+            badge.textContent = 'Approved';
+            badge.className = 'theatre-badge px-2 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm';
+            btn.textContent = 'Block';
+            btn.className = 'theatre-action-btn px-2.5 py-1 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm';
+          } else {
+            badge.textContent = 'Blocked';
+            badge.className = 'theatre-badge px-2 py-0.5 rounded-full bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm';
+            btn.textContent = 'Approve';
+            btn.className = 'theatre-action-btn px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm';
+          }
+        });
+      });
+
+      document.querySelectorAll('.user-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          var badge = row.querySelector('.user-badge');
+          if (btn.textContent.trim() === 'Block') {
+            badge.textContent = 'Blocked';
+            badge.className = 'user-badge px-2 py-0.5 rounded-full bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm';
+            btn.textContent = 'Unblock';
+            btn.className = 'user-action-btn px-2.5 py-1 rounded-sm bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-sm';
+          } else {
+            badge.textContent = 'Active';
+            badge.className = 'user-badge px-2 py-0.5 rounded-full bg-success-container border border-outline text-on-success-container font-label text-label-sm';
+            btn.textContent = 'Block';
+            btn.className = 'user-action-btn px-2.5 py-1 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-sm';
+          }
+        });
+      });
+
+      var searchInput = document.getElementById('booking-search');
+      var movieFilter = document.getElementById('booking-movie-filter');
+      var bookingRows = document.querySelectorAll('#all-bookings-tbody tr');
+
+      function filterBookings() {
+        var q = searchInput.value.trim().toLowerCase();
+        var m = movieFilter.value;
+        bookingRows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var rowMovie = row.getAttribute('data-movie');
+          var matchSearch = !q || text.indexOf(q) !== -1;
+          var matchMovie = m === 'all' || rowMovie === m;
+          row.style.display = (matchSearch && matchMovie) ? '' : 'none';
+        });
+      }
+      searchInput.addEventListener('input', filterBookings);
+      movieFilter.addEventListener('change', filterBookings);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Booking Confirmation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-surface-container border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Cine<span class="text-on-primary-container">Book</span></span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden sm:flex items-center gap-6">
+          <a href="../home/CineBookHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors">Home</a>
+          <a href="../movies/CineBookMovies.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors">Movies</a>
+          <a href="../showtimes/MidnightHarbourShowtimes.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors">Theatres</a>
+        </nav>
+
+        <a href="../home/CineBookHome.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-surface-elevated border border-outline hover:border-primary font-label text-label-lg text-on-surface transition-colors">
+          <span>Browse Movies</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Confirmation Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col gap-8">
+
+      <!-- Large Success Checkmark + Heading + Booking ID -->
+      <section aria-label="Confirmation status" class="flex flex-col items-center text-center gap-4">
+        <div class="w-20 h-20 rounded-full bg-success text-on-success flex items-center justify-center shadow-[0_0_28px_rgba(203,213,225,0.22)]">
+          <span class="material-symbols-outlined text-[42px]" aria-hidden="true">check</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-1.5">
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Booking Confirmed!</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted">
+            Your seats are locked in. A copy of your e-ticket has been sent to your registered email.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container border border-outline-strong">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted uppercase tracking-wider">Booking ID</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container tabular-nums">CB-20261209-0042</span>
+        </div>
+      </section>
+
+      <!-- Ticket-Style Card with Perforated Edge -->
+      <section aria-label="E-ticket details" class="relative bg-surface-container border border-outline rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.45)] overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12">
+
+          <!-- Left / Main Ticket Section -->
+          <div class="md:col-span-8 p-6 sm:p-8 flex flex-col gap-6">
+            <div class="flex flex-col sm:flex-row items-start gap-5">
+              <!-- Movie Poster -->
+              <div class="w-24 sm:w-28 aspect-[2/3] rounded-md border border-outline-strong p-3 flex flex-col justify-between shrink-0 overflow-hidden" style="background: linear-gradient(155deg, #1E293B 0%, #0F1117 65%, #330D12 100%);">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase tracking-wider">3D</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">MIDNIGHT HARBOUR</span>
+              </div>
+
+              <!-- Title & Theatre Details -->
+              <div class="flex flex-col gap-2 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Midnight Harbour</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-secondary-container border border-secondary text-on-secondary-container uppercase">3D</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Tamil · Mystery, Thriller · 2h 18m</p>
+                <div class="pt-1 flex flex-col gap-1">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sathyam Cinemas, Royapettah</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Screen 2 · Dolby Atmos</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ticket Metadata Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-outline">
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Date</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Tue, 09 Dec</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Time</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">6:45 PM</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Seats</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container tabular-nums">D5, D6</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Amount Paid</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹426</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Stub: Perforated Edge + QR Code Block -->
+          <div class="md:col-span-4 relative border-t md:border-t-0 md:border-l-2 border-dashed border-outline-strong bg-surface-elevated/60 p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-4">
+            <!-- Top & Bottom Semicircle Cutouts on Perforation (Desktop) -->
+            <span aria-hidden="true" class="hidden md:block absolute -top-3.5 -left-3.5 w-7 h-7 rounded-full bg-surface border border-outline"></span>
+            <span aria-hidden="true" class="hidden md:block absolute -bottom-3.5 -left-3.5 w-7 h-7 rounded-full bg-surface border border-outline"></span>
+
+            <!-- QR-Style Code Block -->
+            <div class="p-3.5 rounded-lg bg-on-surface border border-outline shadow-sm">
+              <svg viewBox="0 0 120 120" class="w-32 h-32 text-surface" role="img" aria-label="Ticket QR Code CB-20261209-0042">
+                <!-- Top-left finder -->
+                <rect x="6" y="6" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                <rect x="15" y="15" width="14" height="14" fill="currentColor"></rect>
+                <!-- Top-right finder -->
+                <rect x="82" y="6" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                <rect x="91" y="15" width="14" height="14" fill="currentColor"></rect>
+                <!-- Bottom-left finder -->
+                <rect x="6" y="82" width="32" height="32" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                <rect x="15" y="91" width="14" height="14" fill="currentColor"></rect>
+                <!-- Data modules -->
+                <rect x="46" y="8" width="8" height="8" fill="currentColor"></rect>
+                <rect x="62" y="8" width="8" height="8" fill="currentColor"></rect>
+                <rect x="46" y="24" width="14" height="8" fill="currentColor"></rect>
+                <rect x="68" y="24" width="8" height="14" fill="currentColor"></rect>
+                <rect x="8" y="46" width="8" height="8" fill="currentColor"></rect>
+                <rect x="24" y="46" width="14" height="8" fill="currentColor"></rect>
+                <rect x="46" y="46" width="8" height="16" fill="currentColor"></rect>
+                <rect x="62" y="46" width="16" height="8" fill="currentColor"></rect>
+                <rect x="86" y="46" width="8" height="8" fill="currentColor"></rect>
+                <rect x="102" y="46" width="12" height="8" fill="currentColor"></rect>
+                <rect x="14" y="62" width="16" height="8" fill="currentColor"></rect>
+                <rect x="38" y="68" width="8" height="8" fill="currentColor"></rect>
+                <rect x="62" y="62" width="8" height="14" fill="currentColor"></rect>
+                <rect x="78" y="62" width="16" height="8" fill="currentColor"></rect>
+                <rect x="102" y="62" width="12" height="12" fill="currentColor"></rect>
+                <rect x="46" y="84" width="16" height="8" fill="currentColor"></rect>
+                <rect x="70" y="84" width="8" height="16" fill="currentColor"></rect>
+                <rect x="86" y="84" width="12" height="8" fill="currentColor"></rect>
+                <rect x="106" y="84" width="8" height="14" fill="currentColor"></rect>
+                <rect x="46" y="102" width="8" height="12" fill="currentColor"></rect>
+                <rect x="62" y="106" width="14" height="8" fill="currentColor"></rect>
+                <rect x="86" y="100" width="16" height="14" fill="currentColor"></rect>
+              </svg>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">CB-20261209-0042</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                Show this ticket at the theatre entrance.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <section aria-label="Ticket actions" class="flex flex-col items-center gap-4">
+        <div class="flex flex-wrap items-center justify-center gap-3 w-full">
+          <!-- COMPONENT: button-primary -->
+          <button id="download-ticket-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Ticket</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="print-ticket-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-surface-container border border-outline text-on-surface font-label hover:border-primary hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Print Ticket</span>
+          </button>
+
+          <a href="../home/CineBookHome.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label hover:border-outline-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">View My Bookings</span>
+          </a>
+        </div>
+
+        <p id="action-toast" role="status" class="hidden font-label text-label-md text-on-success-container bg-success-container border border-outline px-4 py-2 rounded-md">
+          Ticket pass ready — use the canvas Export or browser Print menu to save a copy.
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('action-toast');
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+      }
+      document.getElementById('download-ticket-btn').addEventListener('click', function () {
+        showToast('E-ticket CB-20261209-0042 ready — use the canvas Download or Export control to save.');
+      });
+      document.getElementById('print-ticket-btn').addEventListener('click', function () {
+        showToast('Print preview ready — use your browser Print shortcut to print this pass.');
+      });
+    })();
+  </script>
+
+
+</body></html>

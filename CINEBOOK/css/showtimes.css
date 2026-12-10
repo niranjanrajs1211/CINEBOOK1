@@ -1,0 +1,494 @@
+.showtimes-main {
+  min-height: 60vh;
+}
+
+.selected-movie-band[hidden],
+.showtime-controls[hidden],
+.theatre-showtimes-section[hidden],
+.showtimes-not-found[hidden],
+.showtimes-empty[hidden] {
+  display: none;
+}
+
+.selected-movie-band {
+  border-bottom: 1px solid var(--color-outline);
+  background: var(--color-container);
+}
+
+.selected-movie-content {
+  display: flex;
+  min-height: 152px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+}
+
+.selected-movie-info {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.selected-movie-poster {
+  width: 76px;
+  height: 114px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-outline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-elevated);
+  object-fit: cover;
+  box-shadow: var(--shadow-card);
+}
+
+.selected-movie-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selected-movie-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.selected-movie-title-row h1 {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+}
+
+.selected-movie-rating {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-elevated);
+  color: var(--color-on-surface);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.selected-movie-rating::before {
+  color: var(--color-accent);
+  content: "★";
+}
+
+.selected-movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.movie-details-link {
+  flex: 0 0 auto;
+  color: #ff9aa4;
+  font-weight: 600;
+}
+
+.movie-details-link:hover {
+  color: var(--color-on-surface);
+}
+
+.showtime-controls {
+  border-bottom: 1px solid var(--color-outline);
+  background: var(--color-surface);
+}
+
+.showtime-controls-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 20px;
+}
+
+.date-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.date-pill {
+  display: flex;
+  min-width: 76px;
+  min-height: 68px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-container);
+  color: var(--color-muted);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.date-pill:hover {
+  border-color: var(--color-accent);
+  color: var(--color-on-surface);
+}
+
+.date-pill.is-selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.date-pill-day {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.date-pill-date {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.showtime-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.filter-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  margin-right: 2px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.filter-chip {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-outline);
+  border-radius: 999px;
+  background: var(--color-container);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.filter-chip:hover {
+  border-color: var(--color-outline-strong);
+  color: var(--color-on-surface);
+}
+
+.filter-chip.is-selected {
+  border-color: rgb(200 35 51 / 65%);
+  background: var(--color-accent-container);
+  color: #ff9aa4;
+}
+
+.theatre-showtimes-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 30px 48px;
+}
+
+.showtimes-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--color-muted);
+}
+
+.showtimes-results-heading strong {
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.results-hint {
+  font-size: 12px;
+}
+
+.theatre-showtimes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.theatre-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-container);
+  transition: border-color var(--transition-fast);
+}
+
+.theatre-card:hover {
+  border-color: var(--color-outline-strong);
+}
+
+.theatre-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.theatre-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.theatre-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.theatre-address-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.theatre-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-top: 2px;
+}
+
+.theatre-amenity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.theatre-amenity-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.showtime-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.showtime-pill {
+  display: flex;
+  min-width: 112px;
+  min-height: 64px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 13px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-elevated);
+  color: var(--color-on-surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.showtime-pill:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 16px rgb(200 35 51 / 18%);
+}
+
+.showtime-pill:disabled {
+  cursor: not-allowed;
+  border-color: var(--color-outline);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  opacity: 0.72;
+}
+
+.showtime-pill-time {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.showtime-pill:disabled .showtime-pill-time {
+  text-decoration: line-through;
+}
+
+.showtime-pill-details {
+  color: var(--color-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.showtimes-empty,
+.showtimes-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.showtimes-empty p,
+.showtimes-not-found p {
+  color: var(--color-muted);
+}
+
+.showtimes-not-found {
+  min-height: 55vh;
+}
+
+.showtimes-not-found[hidden] {
+  display: none;
+}
+
+.empty-icon {
+  color: var(--color-accent);
+  font-size: 42px;
+  line-height: 1;
+}
+
+@media (max-width: 960px) {
+  .theatre-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .showtime-pills {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .selected-movie-content {
+    min-height: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding-block: 16px;
+  }
+
+  .selected-movie-info {
+    gap: 12px;
+  }
+
+  .selected-movie-poster {
+    width: 60px;
+    height: 90px;
+  }
+
+  .selected-movie-title-row h1 {
+    font-size: 22px;
+  }
+
+  .selected-movie-meta {
+    font-size: 12px;
+  }
+
+  .movie-details-link {
+    align-self: flex-end;
+    font-size: 12px;
+  }
+
+  .showtime-controls-inner {
+    gap: 16px;
+    padding-block: 16px;
+  }
+
+  .date-pill {
+    min-width: 68px;
+    min-height: 62px;
+    padding-inline: 9px;
+  }
+
+  .showtime-filters {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .filter-chip-group {
+    gap: 6px;
+  }
+
+  .filter-chip {
+    padding-inline: 10px;
+  }
+
+  .theatre-showtimes-section {
+    gap: 16px;
+    padding-block: 22px 36px;
+  }
+
+  .showtimes-results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .theatre-card {
+    gap: 16px;
+    padding: 18px 16px;
+  }
+
+  .theatre-name {
+    font-size: 17px;
+  }
+
+  .showtime-pills {
+    gap: 8px;
+  }
+
+  .showtime-pill {
+    min-width: 102px;
+    flex: 1 1 102px;
+    padding-inline: 8px;
+  }
+}

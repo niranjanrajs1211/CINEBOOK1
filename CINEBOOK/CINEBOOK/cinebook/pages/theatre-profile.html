@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Edit your CineBook theatre profile, screens, amenities and photos.">
+  <title>Theatre Profile — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/owner-dashboard.css">
+  <link rel="stylesheet" href="../css/theatre-profile.css">
+</head>
+<body class="owner-dashboard-page theatre-profile-page">
+  <div data-cinebook-navbar hidden aria-hidden="true"></div>
+  <div data-cinebook-footer hidden aria-hidden="true"></div>
+
+  <div class="owner-app-shell">
+    <aside class="owner-sidebar" aria-label="Theatre Owner navigation">
+      <div>
+        <a class="owner-brand" href="../index.html" aria-label="CineBook home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M10 9.5 14.5 12 10 14.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="owner-brand-copy"><strong>Cine<span>Book</span></strong><small>Owner Portal</small></span>
+        </a>
+
+        <nav class="owner-nav" aria-label="Dashboard sections">
+          <a class="owner-nav-link" href="owner-dashboard.html#summary-cards">
+            <span class="nav-icon" aria-hidden="true">01</span><span>Dashboard</span>
+          </a>
+          <a class="owner-nav-link" href="owner-dashboard.html#manage-shows">
+            <span class="nav-icon" aria-hidden="true">02</span><span>Manage Shows</span>
+          </a>
+          <a class="owner-nav-link" href="owner-dashboard.html#recent-bookings">
+            <span class="nav-icon" aria-hidden="true">03</span><span>Bookings</span>
+          </a>
+          <a class="owner-nav-link" href="owner-dashboard.html#analytics-charts">
+            <span class="nav-icon" aria-hidden="true">04</span><span>Revenue</span>
+          </a>
+          <a class="owner-nav-link is-active" href="theatre-profile.html" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">05</span><span>Theatre Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-account">
+        <div class="sidebar-user">
+          <span class="owner-avatar" id="owner-avatar" aria-hidden="true">O</span>
+          <span class="sidebar-user-copy"><strong id="sidebar-owner-name">Theatre Owner</strong><small>Owner account</small></span>
+        </div>
+        <button class="sidebar-logout" type="button" data-owner-logout><span aria-hidden="true">↪</span> Log out</button>
+      </div>
+    </aside>
+
+    <div class="owner-workspace">
+      <header class="owner-topbar">
+        <div class="owner-welcome">
+          <button class="mobile-owner-menu" id="mobile-sidebar-btn" type="button"
+            aria-label="Toggle owner menu" aria-expanded="false" aria-controls="mobile-owner-nav">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="owner-welcome-copy">
+            <h1 id="welcome-title">Welcome</h1>
+            <p><span class="location-dot" aria-hidden="true"></span><span>Manage your theatre profile, screens, and amenities</span></p>
+          </div>
+        </div>
+        <div class="owner-topbar-actions">
+          <label class="sr-only" for="theatre-select">Manage a theatre</label>
+          <select class="select theatre-select" id="theatre-select"></select>
+          <span class="live-status" id="profile-status"><span aria-hidden="true"></span> Active Listing</span>
+        </div>
+      </header>
+
+      <nav class="mobile-owner-nav" id="mobile-owner-nav" aria-label="Mobile dashboard sections" hidden>
+        <a href="owner-dashboard.html#summary-cards">Dashboard</a>
+        <a href="owner-dashboard.html#manage-shows">Manage Shows</a>
+        <a href="owner-dashboard.html#recent-bookings">Bookings</a>
+        <a href="owner-dashboard.html#analytics-charts">Revenue</a>
+        <a href="theatre-profile.html" aria-current="page">Theatre Profile</a>
+        <button type="button" data-owner-logout>Log out</button>
+      </nav>
+
+      <main class="owner-main profile-main">
+        <section class="profile-cover" aria-label="Theatre cover">
+          <div class="profile-cover-image" id="profile-cover-image">
+            <img id="theatre-image-preview" alt="" hidden>
+          </div>
+          <div class="profile-cover-content">
+            <div class="profile-cover-copy">
+              <span class="profile-kicker" id="cover-kicker">Theatre Partner</span>
+              <h2 id="banner-theatre-name">Theatre Name</h2>
+              <p id="banner-theatre-meta">City · 0 screens · 0 total seats</p>
+            </div>
+            <span class="profile-listing-status" id="banner-status">Active Listing</span>
+          </div>
+        </section>
+
+        <form class="profile-form" id="theatre-profile-form" novalidate>
+          <section class="dashboard-panel profile-panel" aria-labelledby="details-title">
+            <div class="profile-panel-heading"><h2 id="details-title">Theatre Details</h2></div>
+            <div class="profile-fields">
+              <div class="form-field field-wide">
+                <label for="theatre-name">Theatre Name <span aria-hidden="true">*</span></label>
+                <input class="input" id="theatre-name" type="text" maxlength="80" autocomplete="organization" required aria-describedby="theatre-name-error">
+                <p class="field-error" id="theatre-name-error" hidden></p>
+              </div>
+              <div class="form-field field-wide">
+                <label for="theatre-description">Description</label>
+                <textarea class="input" id="theatre-description" rows="3" maxlength="600" placeholder="Tell moviegoers what makes your theatre special."></textarea>
+                <span class="field-hint">Up to 600 characters.</span>
+              </div>
+              <div class="form-field field-wide">
+                <label for="theatre-address">Street Address <span aria-hidden="true">*</span></label>
+                <input class="input" id="theatre-address" type="text" maxlength="180" autocomplete="street-address" required aria-describedby="theatre-address-error">
+                <p class="field-error" id="theatre-address-error" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="theatre-city">City <span aria-hidden="true">*</span></label>
+                <select class="select" id="theatre-city" required aria-describedby="theatre-city-error"></select>
+                <p class="field-error" id="theatre-city-error" hidden></p>
+              </div>
+              <div class="form-field">
+                <label for="theatre-phone">Contact Number <span aria-hidden="true">*</span></label>
+                <input class="input" id="theatre-phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+91 44 1234 5678" required aria-describedby="theatre-phone-error">
+                <p class="field-error" id="theatre-phone-error" hidden></p>
+              </div>
+              <div class="form-field field-wide">
+                <label for="theatre-email">Official Email <span aria-hidden="true">*</span></label>
+                <input class="input" id="theatre-email" type="email" maxlength="254" autocomplete="email" placeholder="operations@yourtheatre.in" required aria-describedby="theatre-email-error">
+                <p class="field-error" id="theatre-email-error" hidden></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="dashboard-panel profile-panel" aria-labelledby="screens-title">
+            <div class="profile-panel-heading screens-heading">
+              <div><h2 id="screens-title">Screens and Capacity</h2><p>Keep screen details and seating capacity up to date.</p></div>
+              <button class="button button-secondary add-screen-button" id="add-screen-btn" type="button">+ Add Screen</button>
+            </div>
+            <div class="table-scroll">
+              <table class="owner-table profile-screens-table">
+                <caption class="sr-only">Theatre screens, supported formats and seat capacity</caption>
+                <thead><tr><th scope="col">Screen Name</th><th scope="col">Formats</th><th scope="col">Seat Capacity</th><th scope="col" class="screen-actions-heading">Actions</th></tr></thead>
+                <tbody id="screens-tbody"></tbody>
+              </table>
+              <div class="table-empty" id="screens-empty" hidden>No screens have been added to this theatre.</div>
+            </div>
+          </section>
+
+          <section class="dashboard-panel profile-panel" aria-labelledby="amenities-title">
+            <div class="profile-panel-heading"><h2 id="amenities-title">Amenities</h2></div>
+            <fieldset class="amenity-options">
+              <legend class="sr-only">Choose amenities offered by your theatre</legend>
+              <div id="amenity-chips"></div>
+            </fieldset>
+          </section>
+
+          <section class="dashboard-panel profile-panel" aria-labelledby="photos-title">
+            <div class="profile-panel-heading"><h2 id="photos-title">Theatre Photos</h2></div>
+            <div class="photo-upload-area" id="photo-drop-area">
+              <input class="sr-only" id="theatre-image-input" type="file" accept="image/png,image/jpeg,image/webp">
+              <span class="upload-mark" aria-hidden="true">↑</span>
+              <strong>Drop a theatre photo here or click to browse</strong>
+              <span>PNG, JPG, or WebP up to 5 MB. Your image is stored locally with your profile.</span>
+              <button class="button button-secondary" id="choose-photo-btn" type="button">Choose Image</button>
+              <button class="remove-photo-button" id="remove-photo-btn" type="button" hidden>Remove current image</button>
+              <p class="upload-error" id="upload-error" role="alert" hidden></p>
+            </div>
+          </section>
+
+          <div class="profile-actions">
+            <button class="button button-secondary" id="cancel-profile-btn" type="button">Cancel</button>
+            <button class="button" id="save-profile-btn" type="submit">Save Changes</button>
+          </div>
+          <p class="profile-save-status" id="profile-save-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="owner-dialog screen-dialog" id="screen-dialog" aria-labelledby="screen-dialog-title">
+    <form class="owner-dialog-form" id="screen-form" novalidate>
+      <div class="dialog-heading">
+        <div><h2 id="screen-dialog-title">Add Screen</h2><p>Enter the screen name, formats, and seat count.</p></div>
+        <button class="icon-button" id="close-screen-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="form-field">
+        <label for="screen-name">Screen Name <span aria-hidden="true">*</span></label>
+        <input class="input" id="screen-name" type="text" maxlength="60" required>
+      </div>
+      <div class="form-field">
+        <label for="screen-capacity">Seat Capacity <span aria-hidden="true">*</span></label>
+        <input class="input" id="screen-capacity" type="number" min="1" max="5000" step="1" required>
+      </div>
+      <fieldset class="screen-formats">
+        <legend>Supported Formats <span aria-hidden="true">*</span></legend>
+        <label><input type="checkbox" name="screen-format" value="2D"> <span>2D</span></label>
+        <label><input type="checkbox" name="screen-format" value="3D"> <span>3D</span></label>
+        <label><input type="checkbox" name="screen-format" value="IMAX"> <span>IMAX</span></label>
+      </fieldset>
+      <p class="form-error" id="screen-form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="cancel-screen-dialog" type="button">Cancel</button>
+        <button class="button" type="submit">Save Screen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="owner-dialog confirm-dialog" id="remove-screen-dialog" aria-labelledby="remove-screen-title">
+    <div class="delete-dialog-content">
+      <div class="dialog-heading">
+        <div><h2 id="remove-screen-title">Remove screen?</h2><p id="remove-screen-message">This screen will be removed from the theatre profile.</p></div>
+        <button class="icon-button" id="close-remove-screen" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-actions">
+        <button class="button button-secondary" id="keep-screen" type="button">Keep Screen</button>
+        <button class="button button-danger" id="confirm-remove-screen" type="button">Remove Screen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/theatre-profile.js"></script>
+</body>
+</html>

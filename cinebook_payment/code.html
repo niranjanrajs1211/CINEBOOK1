@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Payment (Midnight Harbour)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task-Flow Header -->
+    <header class="sticky top-0 z-40 bg-surface-container border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <a href="../seat-selection/MidnightHarbourSeats.html" aria-label="Back to seat selection" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+
+          <a href="../home/CineBookHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Cine<span class="text-on-primary-container">Book</span></span>
+          </a>
+
+          <div class="hidden sm:flex items-center gap-2 pl-3 border-l border-outline">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Checkout &amp; Payment</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-elevated border border-outline">
+          <span class="material-symbols-outlined text-[16px] text-on-primary-container" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Demo payment, no real transaction</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Payment Layout -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Side: Payment Methods & Coupon -->
+        <section aria-label="Payment options" class="lg:col-span-7 flex flex-col gap-6">
+
+          <!-- Payment Method Card -->
+          <div class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-6">
+            <div class="flex flex-col gap-1">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Select Payment Method</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Choose UPI, debit/credit card, or net banking to complete your booking.</p>
+            </div>
+
+            <!-- Payment Method Tabs -->
+            <div role="tablist" aria-label="Payment method" class="grid grid-cols-3 gap-2 p-1 rounded-md bg-surface-elevated border border-outline">
+              <button id="tab-upi" type="button" role="tab" aria-selected="true" aria-controls="panel-upi" data-tab="upi" class="pay-tab py-2.5 px-3 rounded-sm bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+                <span>UPI</span>
+              </button>
+              <button id="tab-card" type="button" role="tab" aria-selected="false" aria-controls="panel-card" data-tab="card" class="pay-tab py-2.5 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">credit_card</span>
+                <span>Card</span>
+              </button>
+              <button id="tab-netbanking" type="button" role="tab" aria-selected="false" aria-controls="panel-netbanking" data-tab="netbanking" class="pay-tab py-2.5 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+                <span>Net Banking</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: UPI -->
+            <div id="panel-upi" role="tabpanel" aria-labelledby="tab-upi" class="flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <label for="upi-id" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">UPI ID / VPA</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <input id="upi-id" type="text" value="arjun.menon@okaxis" placeholder="yourname@upi" class="flex-1 rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                  <button id="verify-upi-btn" type="button" class="px-5 py-2.5 rounded-md bg-secondary-container border border-secondary text-on-secondary-container hover:border-primary font-label text-label-lg transition-colors duration-state-change shrink-0">
+                    Verify
+                  </button>
+                </div>
+                <p id="upi-status" class="text-body-sm text-on-secondary-container flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span>Verified VPA: Arjun Menon (Axis Bank)</span>
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Supported apps:</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface">GPay</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface">PhonePe</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface">Paytm</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface">BHIM</span>
+              </div>
+            </div>
+
+            <!-- Panel 2: Card -->
+            <div id="panel-card" role="tabpanel" aria-labelledby="tab-card" class="hidden flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="card-number" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Card Number</label>
+                <input id="card-number" type="text" inputmode="numeric" value="4532  8910  2241  6704" placeholder="0000  0000  0000  0000" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="card-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Name on Card</label>
+                <input id="card-name" type="text" value="Arjun Menon" placeholder="Full name as printed on card" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <label for="card-expiry" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Expiry (MM/YY)</label>
+                  <input id="card-expiry" type="text" value="09/28" placeholder="MM/YY" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <label for="card-cvv" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">CVV</label>
+                  <input id="card-cvv" type="password" maxlength="4" value="419" placeholder="•••" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface tabular-nums placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Net Banking -->
+            <div id="panel-netbanking" role="tabpanel" aria-labelledby="tab-netbanking" class="hidden flex-col gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Select Your Bank</span>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Popular banks">
+                <button type="button" data-bank="HDFC Bank" aria-checked="true" role="radio" class="bank-opt p-3.5 rounded-md bg-primary-container border border-primary text-on-primary-container flex items-center gap-2.5 text-left transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">HDFC Bank</span>
+                </button>
+                <button type="button" data-bank="ICICI Bank" aria-checked="false" role="radio" class="bank-opt p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong flex items-center gap-2.5 text-left transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">ICICI Bank</span>
+                </button>
+                <button type="button" data-bank="State Bank of India" aria-checked="false" role="radio" class="bank-opt p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong flex items-center gap-2.5 text-left transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">SBI</span>
+                </button>
+                <button type="button" data-bank="Axis Bank" aria-checked="false" role="radio" class="bank-opt p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong flex items-center gap-2.5 text-left transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Axis Bank</span>
+                </button>
+                <button type="button" data-bank="Kotak Mahindra" aria-checked="false" role="radio" class="bank-opt p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong flex items-center gap-2.5 text-left transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Kotak Bank</span>
+                </button>
+                <button type="button" data-bank="Yes Bank" aria-checked="false" role="radio" class="bank-opt p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong flex items-center gap-2.5 text-left transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Yes Bank</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coupon Code Card -->
+          <div class="bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-3">
+            <label for="coupon-input" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Have a Coupon Code?</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input id="coupon-input" type="text" value="CINE50" placeholder="Enter promo code (e.g. CINE50)" class="flex-1 rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface uppercase placeholder:normal-case placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              <button id="apply-coupon-btn" type="button" class="px-5 py-2.5 rounded-md bg-secondary-container border border-secondary text-on-secondary-container hover:border-primary font-label text-label-lg transition-colors duration-state-change shrink-0">
+                Apply
+              </button>
+            </div>
+            <div id="coupon-feedback" class="flex items-center gap-2 px-3 py-2 rounded-sm bg-success-container border border-outline text-on-success-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Coupon applied: ₹50 off</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Side: Order Summary Card -->
+        <aside aria-label="Order summary" class="lg:col-span-5 lg:sticky lg:top-24 bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-5">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface border-b border-outline pb-4">Order Summary</h2>
+
+          <!-- Movie Thumbnail + Metadata -->
+          <div class="flex items-start gap-4">
+            <div class="w-20 aspect-[2/3] rounded-sm border border-outline-strong p-2 flex items-end shrink-0 overflow-hidden" style="background: linear-gradient(155deg, #1E293B 0%, #0F1117 65%, #330D12 100%);">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface leading-tight">MIDNIGHT HARBOUR</span>
+            </div>
+            <div class="flex flex-col gap-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Midnight Harbour (3D)</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sathyam Cinemas, Royapettah</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Tue, 09 Dec · 6:45 PM</p>
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container tabular-nums">Seats: D5, D6</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-secondary-container border border-secondary text-on-secondary-container">Gold</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Breakdown -->
+          <div class="flex flex-col gap-2.5 border-t border-outline pt-4 text-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Ticket Price (2 × Gold)</span>
+              <span class="text-on-surface font-label tabular-nums">₹440</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Convenience Fee</span>
+              <span class="text-on-surface font-label tabular-nums">₹36</span>
+            </div>
+            <div id="discount-row" class="flex items-center justify-between">
+              <span class="text-on-success-container">Coupon Discount (CINE50)</span>
+              <span class="text-on-success-container font-label tabular-nums">-₹50</span>
+            </div>
+          </div>
+
+          <!-- Total Payable -->
+          <div class="flex items-center justify-between border-t border-outline pt-4">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Payable</span>
+            <span id="total-payable" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary-container tabular-nums">₹426</span>
+          </div>
+
+          <!-- Pay Button -->
+          <!-- COMPONENT: button-primary -->
+          <button id="pay-now-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+            <span id="pay-btn-label" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Pay ₹426</span>
+          </button>
+
+          <!-- Demo Note + Modal State Preview Triggers -->
+          <div class="flex flex-col items-center gap-2 pt-1">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+              Demo payment, no real transaction
+            </p>
+            <div class="flex items-center gap-3">
+              <button id="preview-success-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted hover:text-on-surface underline underline-offset-2">
+                Preview Success Modal
+              </button>
+              <span aria-hidden="true" class="text-outline-strong">·</span>
+              <button id="preview-failed-btn" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container hover:text-on-surface underline underline-offset-2">
+                Preview Failed Modal
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Secondary State Modal: Payment Success / Payment Failed -->
+  <div id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-surface/80 items-center justify-center p-4">
+    <div class="max-w-md w-full bg-surface-container border border-outline rounded-lg p-6 sm:p-8 shadow-[0_16px_40px_rgba(0,0,0,0.55)] flex flex-col gap-5">
+
+      <!-- Modal State Switcher (for inspecting both states) -->
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted">Transaction Status</span>
+        <div class="flex items-center gap-1.5">
+          <button id="modal-toggle-success" type="button" class="px-2.5 py-1 rounded-sm bg-success-container border border-outline text-on-success-container font-label text-label-sm">Success</button>
+          <button id="modal-toggle-failed" type="button" class="px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm">Failed</button>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div id="modal-success-body" class="flex flex-col items-center text-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-success text-on-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">check</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Booking Confirmed</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted tabular-nums">
+            ₹426 paid via UPI · Booking ID CB-904218
+          </p>
+        </div>
+        <div class="w-full rounded-md bg-surface-elevated border border-outline p-3.5 text-left flex flex-col gap-1 text-body-sm">
+          <span class="font-title text-title-md text-on-surface">Midnight Harbour (3D)</span>
+          <span class="text-on-surface-muted">Sathyam Cinemas, Royapettah · Seats D5, D6</span>
+          <span class="text-on-surface-muted tabular-nums">Tue, 09 Dec · 6:45 PM</span>
+        </div>
+        <div class="w-full flex flex-col sm:flex-row gap-3 pt-1">
+          <a href="../home/CineBookHome.html" class="flex-1 py-2.5 px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg text-center transition-colors">
+            Back to Home
+          </a>
+          <button id="close-modal-success" type="button" class="py-2.5 px-4 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong font-label text-label-lg transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Failed State -->
+      <div id="modal-failed-body" class="hidden flex-col items-center text-center gap-4">
+        <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">close</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Payment Failed</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+            Your bank declined the demo authorization request. No amount was deducted.
+          </p>
+        </div>
+        <div class="w-full flex flex-col sm:flex-row gap-3 pt-1">
+          <button id="try-again-btn" type="button" class="flex-1 py-2.5 px-4 rounded-md bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+            Try again
+          </button>
+          <button id="close-modal-failed" type="button" class="py-2.5 px-4 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong font-label text-label-lg transition-colors">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+        Demo payment, no real transaction
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.pay-tab');
+      var panels = {
+        upi: document.getElementById('panel-upi'),
+        card: document.getElementById('panel-card'),
+        netbanking: document.getElementById('panel-netbanking')
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'pay-tab py-2.5 px-3 rounded-sm bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change'
+              : 'pay-tab py-2.5 px-3 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change';
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (key === target) {
+              panels[key].classList.remove('hidden');
+              panels[key].classList.add('flex');
+            } else {
+              panels[key].classList.add('hidden');
+              panels[key].classList.remove('flex');
+            }
+          });
+        });
+      });
+
+      var bankOpts = document.querySelectorAll('.bank-opt');
+      bankOpts.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bankOpts.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-checked', String(active));
+            b.className = active
+              ? 'bank-opt p-3.5 rounded-md bg-primary-container border border-primary text-on-primary-container flex items-center gap-2.5 text-left transition-colors duration-state-change'
+              : 'bank-opt p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-outline-strong flex items-center gap-2.5 text-left transition-colors duration-state-change';
+          });
+        });
+      });
+
+      var verifyBtn = document.getElementById('verify-upi-btn');
+      var upiStatus = document.getElementById('upi-status');
+      var upiInput = document.getElementById('upi-id');
+      verifyBtn.addEventListener('click', function () {
+        var val = upiInput.value.trim();
+        if (!val || val.indexOf('@') === -1) {
+          upiStatus.className = 'text-body-sm text-on-primary-container flex items-center gap-1.5';
+          upiStatus.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span><span>Enter a valid UPI ID (e.g. name@bank)</span>';
+        } else {
+          upiStatus.className = 'text-body-sm text-on-secondary-container flex items-center gap-1.5';
+          upiStatus.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span><span>Verified VPA: ' + val + '</span>';
+        }
+      });
+
+      var couponBtn = document.getElementById('apply-coupon-btn');
+      var couponInput = document.getElementById('coupon-input');
+      var couponFeedback = document.getElementById('coupon-feedback');
+      var discountRow = document.getElementById('discount-row');
+      var totalPayable = document.getElementById('total-payable');
+      var payBtnLabel = document.getElementById('pay-btn-label');
+
+      couponBtn.addEventListener('click', function () {
+        var code = couponInput.value.trim().toUpperCase();
+        if (code === 'CINE50') {
+          couponFeedback.className = 'flex items-center gap-2 px-3 py-2 rounded-sm bg-success-container border border-outline text-on-success-container';
+          couponFeedback.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">Coupon applied: ₹50 off</span>';
+          discountRow.classList.remove('hidden');
+          totalPayable.textContent = '₹426';
+          payBtnLabel.textContent = 'Pay ₹426';
+        } else {
+          couponFeedback.className = 'flex items-center gap-2 px-3 py-2 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container';
+          couponFeedback.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span><span data-design-text-token="label-md" class="font-label text-label-md">Invalid code. Try CINE50 for ₹50 off.</span>';
+          discountRow.classList.add('hidden');
+          totalPayable.textContent = '₹476';
+          payBtnLabel.textContent = 'Pay ₹476';
+        }
+      });
+
+      var modal = document.getElementById('payment-modal');
+      var successBody = document.getElementById('modal-success-body');
+      var failedBody = document.getElementById('modal-failed-body');
+      var toggleSuccess = document.getElementById('modal-toggle-success');
+      var toggleFailed = document.getElementById('modal-toggle-failed');
+
+      function openModal(state) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setModalState(state);
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function setModalState(state) {
+        if (state === 'success') {
+          successBody.classList.remove('hidden');
+          successBody.classList.add('flex');
+          failedBody.classList.add('hidden');
+          failedBody.classList.remove('flex');
+          toggleSuccess.className = 'px-2.5 py-1 rounded-sm bg-success-container border border-outline text-on-success-container font-label text-label-sm';
+          toggleFailed.className = 'px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm';
+        } else {
+          failedBody.classList.remove('hidden');
+          failedBody.classList.add('flex');
+          successBody.classList.add('hidden');
+          successBody.classList.remove('flex');
+          toggleFailed.className = 'px-2.5 py-1 rounded-sm bg-primary-container border border-primary text-on-primary-container font-label text-label-sm';
+          toggleSuccess.className = 'px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm';
+        }
+      }
+
+      document.getElementById('pay-now-btn').addEventListener('click', function () { openModal('success'); });
+      document.getElementById('preview-success-btn').addEventListener('click', function () { openModal('success'); });
+      document.getElementById('preview-failed-btn').addEventListener('click', function () { openModal('failed'); });
+      toggleSuccess.addEventListener('click', function () { setModalState('success'); });
+      toggleFailed.addEventListener('click', function () { setModalState('failed'); });
+      document.getElementById('close-modal-success').addEventListener('click', closeModal);
+      document.getElementById('close-modal-failed').addEventListener('click', closeModal);
+      document.getElementById('try-again-btn').addEventListener('click', closeModal);
+    })();
+  </script>
+
+
+</body></html>

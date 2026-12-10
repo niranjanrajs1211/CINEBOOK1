@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Discover movies and book your seats with CineBook.">
+  <title>CineBook — Book Movie Tickets &amp; Showtimes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="home-main">
+    <div class="container home-content">
+      <section class="home-hero" aria-label="Featured movies" aria-roledescription="carousel">
+        <div class="hero-slides" id="hero-slides" aria-live="polite"></div>
+        <div class="hero-arrows" aria-label="Carousel controls">
+          <button class="hero-arrow" id="hero-prev" type="button" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <button class="hero-arrow" id="hero-next" type="button" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+        <div class="hero-dots" id="hero-dots" role="group" aria-label="Slide controls"></div>
+      </section>
+
+      <section class="home-section" id="now-showing" aria-labelledby="now-showing-heading">
+        <div class="home-section-heading">
+          <div>
+            <h2 id="now-showing-heading">Now Showing</h2>
+            <p>In theatres across <span class="city-label">Chennai</span> today</p>
+          </div>
+          <a class="section-link" href="pages/movies.html?status=now-showing">See All <span aria-hidden="true">›</span></a>
+        </div>
+        <div class="home-movie-grid" id="now-showing-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="home-section" id="coming-soon" aria-labelledby="coming-soon-heading">
+        <div class="home-section-heading">
+          <div>
+            <h2 id="coming-soon-heading">Coming Soon</h2>
+            <p>Upcoming premieres and advance bookings</p>
+          </div>
+          <a class="section-link" href="pages/movies.html?status=coming-soon">Explore Calendar <span aria-hidden="true">›</span></a>
+        </div>
+        <div class="home-movie-grid" id="coming-soon-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

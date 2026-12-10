@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="View and manage your CineBook movie bookings.">
+  <title>My Bookings — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/my-bookings.css">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="my-bookings-main">
+    <div class="container my-bookings-content">
+      <header class="bookings-header">
+        <div class="bookings-heading">
+          <h1>My Bookings</h1>
+          <div class="booking-tabs" role="tablist" aria-label="Booking categories">
+            <button class="booking-tab is-active" id="tab-upcoming" type="button" role="tab"
+              aria-selected="true" aria-controls="booking-list" data-tab="upcoming">
+              Upcoming <span id="upcoming-count">0</span>
+            </button>
+            <button class="booking-tab" id="tab-past" type="button" role="tab"
+              aria-selected="false" aria-controls="booking-list" data-tab="past">
+              Past <span id="past-count">0</span>
+            </button>
+          </div>
+        </div>
+        <p class="bookings-subtitle">Your tickets, all in one place.</p>
+      </header>
+
+      <section class="booking-list" id="booking-list" role="tabpanel"
+        aria-labelledby="tab-upcoming" aria-live="polite"></section>
+
+      <section class="bookings-empty" id="bookings-empty" aria-live="polite" hidden>
+        <div class="empty-ticket-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M10 20a4 4 0 0 1 4-4h36a4 4 0 0 1 4 4v6a5 5 0 0 0 0 10v8a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4v-8a5 5 0 0 0 0-10v-6Z" stroke="currentColor" stroke-width="2.5"></path>
+            <path d="M24 16v32" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"></path>
+            <path d="m34 28 9 4-9 4v-8Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="empty-copy">
+          <h2 id="empty-title">No bookings to show</h2>
+          <p id="empty-description">Explore what's playing and find your next movie night.</p>
+        </div>
+        <a class="button" href="movies.html">Book your first movie</a>
+      </section>
+    </div>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <dialog class="cancel-dialog" id="cancel-dialog" aria-labelledby="cancel-dialog-title"
+    aria-describedby="cancel-dialog-message">
+    <div class="cancel-dialog-content">
+      <div class="cancel-dialog-heading">
+        <span class="cancel-warning-icon" aria-hidden="true">!</span>
+        <div>
+          <h2 id="cancel-dialog-title">Cancel booking?</h2>
+          <p id="cancel-dialog-message">Are you sure you want to cancel? The selected seats will be released.</p>
+        </div>
+      </div>
+      <div class="cancel-dialog-actions">
+        <button class="button button-secondary" id="keep-booking" type="button">Keep Booking</button>
+        <button class="button" id="confirm-cancel" type="button">Confirm Cancellation</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/my-bookings.js"></script>
+</body>
+</html>

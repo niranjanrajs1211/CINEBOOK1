@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Your CineBook e-ticket and booking confirmation.">
+  <title>Booking Confirmation — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/confirmation.css">
+</head>
+<body class="confirmation-page">
+  <div data-cinebook-navbar hidden aria-hidden="true"></div>
+  <div data-cinebook-footer hidden aria-hidden="true"></div>
+
+  <div class="confirmation-layout">
+    <header class="confirmation-header">
+      <div class="confirmation-header-inner">
+        <a class="confirmation-brand" href="../index.html" aria-label="CineBook home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="M10 9.5 14.5 12 10 14.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span>Cine<span class="brand-accent">Book</span></span>
+        </a>
+        <nav class="confirmation-nav" aria-label="Primary navigation">
+          <a href="../index.html">Home</a>
+          <a href="movies.html">Movies</a>
+          <a href="theatres.html">Theatres</a>
+        </nav>
+        <a class="button button-secondary browse-link" href="movies.html">Browse Movies</a>
+      </div>
+    </header>
+
+    <main class="confirmation-main">
+      <section class="confirmation-status" id="confirmation-status" aria-label="Confirmation status" hidden>
+        <div class="success-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="confirmation-heading">
+          <h1 id="confirmation-title">Booking Confirmed!</h1>
+          <p>Your seats are locked in. Here is your CineBook e-ticket.</p>
+        </div>
+        <div class="booking-id-chip">
+          <span>Booking ID</span>
+          <strong id="booking-reference"></strong>
+        </div>
+      </section>
+
+      <section class="confirmation-unavailable" id="confirmation-unavailable" role="status" hidden>
+        <div class="unavailable-icon" aria-hidden="true">!</div>
+        <h1 id="unavailable-title">Ticket unavailable</h1>
+        <p id="unavailable-message">We couldn't find this booking.</p>
+        <a class="button" href="my-bookings.html">View My Bookings</a>
+      </section>
+
+      <article class="ticket-card" id="ticket-card" aria-label="E-ticket details" hidden>
+        <div class="ticket-main">
+          <div class="ticket-movie">
+            <img class="ticket-poster" id="ticket-poster" alt="">
+            <div class="ticket-movie-copy">
+              <div class="ticket-title-line">
+                <h2 id="ticket-movie-title"></h2>
+                <span class="ticket-format" id="ticket-format"></span>
+              </div>
+              <p class="ticket-movie-meta" id="ticket-movie-meta"></p>
+              <div class="ticket-theatre">
+                <strong id="ticket-theatre-name"></strong>
+                <span id="ticket-screen"></span>
+              </div>
+            </div>
+          </div>
+
+          <dl class="ticket-facts">
+            <div>
+              <dt>Date</dt>
+              <dd id="ticket-date"></dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd id="ticket-time"></dd>
+            </div>
+            <div>
+              <dt>Seats</dt>
+              <dd id="ticket-seats"></dd>
+            </div>
+            <div>
+              <dt>Amount Paid</dt>
+              <dd id="ticket-amount"></dd>
+            </div>
+          </dl>
+
+          <div class="ticket-footer">
+            <span>Payment <strong id="ticket-payment-status">Paid</strong></span>
+            <span id="ticket-booked-at"></span>
+          </div>
+        </div>
+
+        <aside class="ticket-stub" aria-label="Ticket code">
+          <div class="ticket-qr-frame">
+            <svg class="ticket-qr" id="ticket-qr" viewBox="0 0 29 29" role="img"></svg>
+          </div>
+          <strong id="stub-booking-reference"></strong>
+          <p>Show this ticket at the theatre entrance.</p>
+          <span class="stub-note">QR-style demo code</span>
+        </aside>
+      </article>
+
+      <section class="ticket-actions" id="ticket-actions" aria-label="Ticket actions" hidden>
+        <div class="ticket-action-buttons">
+          <button class="button" id="download-ticket" type="button">
+            <span aria-hidden="true">↓</span>
+            <span>Download Ticket</span>
+          </button>
+          <button class="button button-secondary" id="print-ticket" type="button">
+            <span aria-hidden="true">⎙</span>
+            <span>Print Ticket</span>
+          </button>
+          <a class="button button-secondary bookings-link" href="my-bookings.html">
+            <span aria-hidden="true">▣</span>
+            <span>View My Bookings</span>
+          </a>
+        </div>
+        <p class="action-status" id="action-status" role="status" aria-live="polite" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/confirmation.js"></script>
+</body>
+</html>

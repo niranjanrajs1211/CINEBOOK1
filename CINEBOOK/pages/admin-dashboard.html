@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Manage CineBook movies, theatres, users and bookings.">
+  <title>Admin Dashboard — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body class="admin-page">
+  <div data-cinebook-navbar hidden aria-hidden="true"></div>
+  <div data-cinebook-footer hidden aria-hidden="true"></div>
+
+  <div class="admin-shell">
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div>
+        <a class="admin-brand" href="../index.html" aria-label="CineBook home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+              <path d="m10 9.5 4.5 2.5-4.5 2.5v-5Z" fill="currentColor"></path>
+            </svg>
+          </span>
+          <span class="admin-brand-copy"><strong>Cine<span>Book</span></strong><small>Admin Portal</small></span>
+        </a>
+
+        <nav class="admin-nav" aria-label="Dashboard sections">
+          <a class="admin-nav-link is-active" href="#overview" aria-current="page"><span class="admin-nav-icon" aria-hidden="true">01</span><span>Overview</span></a>
+          <a class="admin-nav-link" href="#manage-movies"><span class="admin-nav-icon" aria-hidden="true">02</span><span>Manage Movies</span></a>
+          <a class="admin-nav-link" href="#theatres"><span class="admin-nav-icon" aria-hidden="true">03</span><span>Theatres</span></a>
+          <a class="admin-nav-link" href="#users"><span class="admin-nav-icon" aria-hidden="true">04</span><span>Users</span></a>
+          <a class="admin-nav-link" href="#all-bookings"><span class="admin-nav-icon" aria-hidden="true">05</span><span>All Bookings</span></a>
+          <a class="admin-nav-link" href="#revenue"><span class="admin-nav-icon" aria-hidden="true">06</span><span>Revenue</span></a>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-account">
+        <div class="admin-sidebar-user">
+          <span class="admin-avatar" id="admin-avatar" aria-hidden="true">A</span>
+          <span class="admin-user-copy"><strong id="admin-user-name">Administrator</strong><small>Admin account</small></span>
+        </div>
+        <button class="admin-logout" type="button" data-admin-logout><span aria-hidden="true">↪</span> Log out</button>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div class="admin-topbar-title">
+          <button class="admin-mobile-menu" id="mobile-sidebar-btn" type="button"
+            aria-label="Toggle sidebar menu" aria-expanded="false" aria-controls="mobile-admin-nav">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div>
+            <h1>Platform Administration</h1>
+            <p>CineBook Network · Chennai, Mumbai, Delhi, Bengaluru, Hyderabad</p>
+          </div>
+        </div>
+        <span class="admin-role-badge"><span aria-hidden="true">✦</span> Super Admin</span>
+      </header>
+
+      <nav class="admin-mobile-nav" id="mobile-admin-nav" aria-label="Mobile Admin navigation" hidden>
+        <a href="#overview">Overview</a>
+        <a href="#manage-movies">Manage Movies</a>
+        <a href="#theatres">Theatres</a>
+        <a href="#users">Users</a>
+        <a href="#all-bookings">All Bookings</a>
+        <a href="#revenue">Revenue</a>
+        <button type="button" data-admin-logout>Log out</button>
+      </nav>
+
+      <main class="admin-main">
+        <section class="admin-metrics" id="overview" aria-label="Platform summary metrics">
+          <article class="admin-metric"><span>Total Movies</span><strong id="metric-movies">0</strong></article>
+          <article class="admin-metric"><span>Theatres</span><strong id="metric-theatres">0</strong></article>
+          <article class="admin-metric"><span>Users</span><strong id="metric-users">0</strong></article>
+          <article class="admin-metric"><span>Bookings</span><strong id="metric-bookings">0</strong></article>
+          <article class="admin-metric admin-metric-revenue"><span>Total Revenue</span><strong id="metric-revenue">₹0</strong></article>
+        </section>
+
+        <section class="admin-panel admin-revenue-panel" id="revenue" aria-label="Platform revenue chart">
+          <div class="admin-panel-heading">
+            <div><h2>Platform Revenue Trend</h2><p>Paid ticket sales across CineBook · last 7 months</p></div>
+            <span class="admin-chart-total" id="revenue-chart-total">₹0 collected</span>
+          </div>
+          <div class="admin-chart-wrap">
+            <canvas id="revenue-chart" role="img" aria-label="Monthly revenue chart"></canvas>
+            <p class="admin-chart-error" id="revenue-chart-error" hidden>Revenue chart is unavailable in this browser.</p>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="manage-movies" aria-label="Manage movies">
+          <div class="admin-panel-heading admin-section-heading">
+            <div><h2>Manage Movies</h2><p>Publish, edit, or remove movie listings across CineBook.</p></div>
+            <button class="button" id="add-movie-btn" type="button"><span aria-hidden="true">+</span> Add Movie</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-movies-table">
+              <caption class="sr-only">Movies in the CineBook catalogue</caption>
+              <thead><tr>
+                <th scope="col">Poster</th><th scope="col">Title</th><th scope="col">Language</th>
+                <th scope="col">Genre</th><th scope="col">Status</th><th scope="col" class="admin-actions-heading">Actions</th>
+              </tr></thead>
+              <tbody id="movies-tbody"></tbody>
+            </table>
+            <p class="admin-empty" id="movies-empty" hidden>No movies have been added yet.</p>
+          </div>
+        </section>
+
+        <div class="admin-management-grid">
+          <section class="admin-panel" id="theatres" aria-label="Manage theatres">
+            <div class="admin-panel-heading"><div><h2>Theatres</h2><p>Review listings and manage access.</p></div></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table admin-compact-table">
+                <caption class="sr-only">Theatres and their approval status</caption>
+                <thead><tr><th scope="col">Theatre</th><th scope="col">Owner</th><th scope="col">City</th><th scope="col">Status</th><th scope="col" class="admin-actions-heading">Action</th></tr></thead>
+                <tbody id="theatres-tbody"></tbody>
+              </table>
+              <p class="admin-empty" id="theatres-empty" hidden>No theatres have been registered.</p>
+            </div>
+          </section>
+
+          <section class="admin-panel" id="users" aria-label="Manage users">
+            <div class="admin-panel-heading"><div><h2>Users</h2><p>Block or restore CineBook accounts.</p></div></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table admin-compact-table">
+                <caption class="sr-only">CineBook users and account status</caption>
+                <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col" class="admin-actions-heading">Action</th></tr></thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+              <p class="admin-empty" id="users-empty" hidden>No users have registered.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="admin-panel" id="all-bookings" aria-label="All bookings">
+          <div class="admin-panel-heading admin-bookings-heading">
+            <div><h2>All Bookings</h2><p>Search and filter platform bookings.</p></div>
+            <div class="admin-booking-filters">
+              <label class="sr-only" for="booking-search">Search bookings</label>
+              <input class="input" id="booking-search" type="search" placeholder="Search ID, user, movie or theatre" autocomplete="off">
+              <label class="sr-only" for="booking-date-filter">Filter by booking date</label>
+              <input class="input" id="booking-date-filter" type="date" aria-label="Filter by booking date">
+              <label class="sr-only" for="booking-movie-filter">Filter by movie</label>
+              <select class="select" id="booking-movie-filter" aria-label="Filter by movie"><option value="all">All Movies</option></select>
+              <label class="sr-only" for="booking-theatre-filter">Filter by theatre</label>
+              <select class="select" id="booking-theatre-filter" aria-label="Filter by theatre"><option value="all">All Theatres</option></select>
+              <button class="button button-secondary admin-clear-filters" id="clear-booking-filters" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-bookings-table">
+              <caption class="sr-only">All CineBook ticket bookings</caption>
+              <thead><tr>
+                <th scope="col">Booking ID</th><th scope="col">User</th><th scope="col">Movie</th>
+                <th scope="col">Theatre</th><th scope="col">Amount</th><th scope="col" class="admin-date-heading">Booked on</th>
+              </tr></thead>
+              <tbody id="all-bookings-tbody"></tbody>
+            </table>
+            <p class="admin-empty" id="bookings-empty" hidden>No bookings match these filters.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="admin-dialog" id="movie-dialog" aria-labelledby="movie-dialog-title">
+    <form class="admin-movie-form" id="movie-form" novalidate>
+      <div class="admin-dialog-heading">
+        <div><h2 id="movie-dialog-title">Add New Movie</h2><p>Complete the movie listing details.</p></div>
+        <button class="admin-icon-button" id="close-movie-dialog" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <p class="admin-form-error" id="movie-form-error" role="alert" hidden></p>
+      <div class="admin-form-grid">
+        <div class="admin-field admin-field-wide">
+          <label for="movie-title">Title <span aria-hidden="true">*</span></label>
+          <input class="input" id="movie-title" type="text" maxlength="100" autocomplete="off" required>
+        </div>
+        <div class="admin-field">
+          <label for="movie-language">Language <span aria-hidden="true">*</span></label>
+          <input class="input" id="movie-language" type="text" maxlength="50" placeholder="Tamil" required>
+        </div>
+        <div class="admin-field">
+          <label for="movie-genre">Genre <span aria-hidden="true">*</span></label>
+          <input class="input" id="movie-genre" type="text" maxlength="120" placeholder="Drama, Mystery" required>
+        </div>
+        <div class="admin-field">
+          <label for="movie-format">Format <span aria-hidden="true">*</span></label>
+          <input class="input" id="movie-format" type="text" maxlength="60" placeholder="2D, 3D" required>
+        </div>
+        <div class="admin-field">
+          <label for="movie-duration">Duration (minutes) <span aria-hidden="true">*</span></label>
+          <input class="input" id="movie-duration" type="number" min="1" max="600" step="1" inputmode="numeric" placeholder="120" required>
+        </div>
+        <div class="admin-field">
+          <label for="movie-release-date">Release date <span aria-hidden="true">*</span></label>
+          <input class="input" id="movie-release-date" type="date" required>
+        </div>
+        <div class="admin-field">
+          <label for="movie-status">Status <span aria-hidden="true">*</span></label>
+          <select class="select" id="movie-status" required><option value="Now Showing">Now Showing</option><option value="Coming Soon">Coming Soon</option></select>
+        </div>
+        <div class="admin-field">
+          <label for="movie-rating">Certificate</label>
+          <select class="select" id="movie-rating"><option value="Unrated">Unrated</option><option value="U">U</option><option value="UA 13+">UA 13+</option><option value="UA 16+">UA 16+</option><option value="A">A</option></select>
+        </div>
+        <div class="admin-field admin-field-wide">
+          <label for="movie-synopsis">Synopsis <span aria-hidden="true">*</span></label>
+          <textarea class="input" id="movie-synopsis" rows="3" maxlength="1600" required></textarea>
+        </div>
+        <div class="admin-field">
+          <label for="movie-cast">Cast</label>
+          <input class="input" id="movie-cast" type="text" maxlength="400" placeholder="Names separated by commas">
+        </div>
+        <div class="admin-field">
+          <label for="movie-crew">Crew</label>
+          <input class="input" id="movie-crew" type="text" maxlength="400" placeholder="Director: Name; Writer: Name; Music: Name">
+        </div>
+        <div class="admin-field admin-field-wide">
+          <label for="movie-trailer">Trailer link</label>
+          <input class="input" id="movie-trailer" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+        <div class="admin-field admin-field-wide">
+          <label for="movie-poster-file">Poster upload</label>
+          <input class="input admin-file-input" id="movie-poster-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="poster-hint poster-error">
+          <span class="admin-field-hint" id="poster-hint">PNG, JPG, or WebP up to 5 MB. Images are optimized before local storage.</span>
+          <p class="admin-field-error" id="poster-error" role="alert" hidden></p>
+          <div class="admin-poster-preview" id="poster-preview" hidden><img id="poster-preview-image" alt="Movie poster preview"></div>
+        </div>
+      </div>
+      <div class="admin-dialog-actions">
+        <button class="button button-secondary" id="cancel-movie-dialog" type="button">Cancel</button>
+        <button class="button" id="save-movie-btn" type="submit">Save Movie</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

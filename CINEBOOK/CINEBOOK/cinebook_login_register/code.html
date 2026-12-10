@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Login &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col justify-between px-4 py-8 sm:px-6 lg:px-8" style="background: radial-gradient(circle at 50% 18%, rgba(200, 35, 51, 0.16) 0%, rgba(15, 17, 23, 0) 52%), #0F1117;" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Back Link -->
+    <div class="max-w-md w-full mx-auto">
+      <a href="../home/CineBookHome.html" data-design-text-token="label-md" class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>Back to CineBook</span>
+      </a>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="max-w-md w-full mx-auto my-8">
+      <div class="rounded-md bg-surface-container border border-outline p-6 sm:p-8 shadow-2xl flex flex-col gap-6">
+
+        <!-- CineBook Logo & Heading -->
+        <div class="flex flex-col items-center text-center gap-3">
+          <a href="../home/CineBookHome.html" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary shadow-sm">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Cine<span class="text-on-primary-container">Book</span></span>
+          </a>
+          <p id="auth-subtitle" data-design-text-token="body-md" class="text-body-md text-on-surface-muted">Sign in to manage bookings and reserve seats</p>
+        </div>
+
+        <!-- Role Selector Tabs: Customer, Theatre Owner, Admin -->
+        <div role="tablist" aria-label="Account role" class="grid grid-cols-3 gap-1.5 p-1 rounded-md bg-surface border border-outline">
+          <button type="button" role="tab" aria-selected="true" data-role="customer" class="role-tab py-2 px-2 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            Customer
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-role="owner" class="role-tab py-2 px-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Theatre Owner
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-role="admin" class="role-tab py-2 px-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            Admin
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+          <!-- Validation Error Message Example in Crimson -->
+          <div id="login-error-banner" role="alert" class="rounded-md bg-primary-container border border-primary/70 px-3.5 py-2.5 flex items-start gap-2.5 text-on-primary-container">
+            <span class="material-symbols-outlined text-[18px] text-on-primary-container shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p data-design-text-token="body-sm" class="text-body-sm text-on-primary-container">Invalid email or password. Please check your credentials and try again.</p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="login-identifier" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email or username</label>
+            <input id="login-identifier" type="text" autocomplete="username" placeholder="you@example.com" value="arjun.mehta@cinebook.in" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+              <a href="#forgot-password" data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted hover:text-on-surface transition-colors">Forgot password?</a>
+            </div>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" value="••••••••••" class="w-full rounded-md bg-surface-elevated border border-primary/70 text-body-md text-on-surface placeholder:text-on-surface-muted pl-3.5 pr-10 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" aria-label="Show password" data-toggle-password="login-password" class="password-toggle absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login</span>
+          </button>
+
+          <!-- Customer Registration Toggle -->
+          <div id="register-toggle-row" class="pt-1 text-center">
+            <button id="show-register-btn" type="button" data-design-text-token="body-md" class="text-body-md text-on-surface-muted hover:text-on-surface transition-colors">
+              New customer? <span class="text-on-primary-container font-medium underline underline-offset-4">Register</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Register Form (Customer Only) -->
+        <form id="register-form" class="hidden flex-col gap-4" onsubmit="event.preventDefault();">
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</label>
+            <input id="reg-name" type="text" autocomplete="name" placeholder="Karthik Raghavan" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</label>
+            <input id="reg-email" type="email" autocomplete="email" placeholder="you@example.com" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-phone" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Phone</label>
+            <input id="reg-phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary tabular-nums">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="reg-password" type="password" autocomplete="new-password" placeholder="Create a password" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted pl-3.5 pr-10 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+              <button type="button" aria-label="Show password" data-toggle-password="reg-password" class="password-toggle absolute right-2.5 inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-muted hover:text-on-surface">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-confirm" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confirm password</label>
+            <input id="reg-confirm" type="password" autocomplete="new-password" placeholder="Re-enter password" class="w-full rounded-md bg-surface-elevated border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted px-3.5 py-2.5 focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+
+          <button type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create account</span>
+          </button>
+
+          <div class="pt-1 text-center">
+            <button id="show-login-btn" type="button" data-design-text-token="body-md" class="text-body-md text-on-surface-muted hover:text-on-surface transition-colors">
+              Already have an account? <span class="text-on-primary-container font-medium underline underline-offset-4">Login</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Small Note -->
+        <div class="pt-4 border-t border-outline text-center">
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">Login is only required when you book tickets.</p>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Minimal Copyright Footer -->
+    <footer class="max-w-md w-full mx-auto text-center">
+      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-muted">© 2026 CineBook Entertainment Pvt. Ltd.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const roleTabs = Array.from(document.querySelectorAll('.role-tab'));
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const registerToggleRow = document.getElementById('register-toggle-row');
+      const showRegisterBtn = document.getElementById('show-register-btn');
+      const showLoginBtn = document.getElementById('show-login-btn');
+      const subtitle = document.getElementById('auth-subtitle');
+
+      const subtitles = {
+        customer: 'Sign in to manage bookings and reserve seats',
+        owner: 'Theatre Owner portal — manage screens and showtimes',
+        admin: 'Platform Admin portal — oversee theatres and users'
+      };
+
+      function showLoginMode() {
+        loginForm.classList.remove('hidden');
+        loginForm.classList.add('flex');
+        registerForm.classList.add('hidden');
+        registerForm.classList.remove('flex');
+      }
+
+      function showRegisterMode() {
+        loginForm.classList.add('hidden');
+        loginForm.classList.remove('flex');
+        registerForm.classList.remove('hidden');
+        registerForm.classList.add('flex');
+        if (subtitle) subtitle.textContent = 'Create a customer account to book tickets';
+      }
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const role = tab.dataset.role;
+          roleTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'role-tab py-2 px-2 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change'
+              : 'role-tab py-2 px-2 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md transition-colors duration-state-change';
+          });
+          showLoginMode();
+          if (registerToggleRow) {
+            registerToggleRow.classList.toggle('hidden', role !== 'customer');
+          }
+          if (subtitle) subtitle.textContent = subtitles[role] || subtitles.customer;
+        });
+      });
+
+      if (showRegisterBtn) showRegisterBtn.addEventListener('click', showRegisterMode);
+      if (showLoginBtn) {
+        showLoginBtn.addEventListener('click', () => {
+          showLoginMode();
+          if (subtitle) subtitle.textContent = subtitles.customer;
+        });
+      }
+
+      document.querySelectorAll('.password-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.togglePassword);
+          if (!input) return;
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

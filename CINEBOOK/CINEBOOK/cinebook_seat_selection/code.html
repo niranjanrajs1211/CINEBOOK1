@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineBook — Seat Selection (Midnight Harbour)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0F1117',
+        'on-surface': '#FFFFFF',
+        'on-surface-muted': '#A8AEC0',
+        'surface-container': '#181B24',
+        'on-surface-container': '#FFFFFF',
+        'surface-elevated': '#232734',
+        'outline': '#2B3040',
+        'outline-strong': '#3E455B',
+        'primary': '#C82333',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#DC3545',
+        'primary-container': '#330D12',
+        'on-primary-container': '#FADBD8',
+        'secondary': '#334155',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1E293B',
+        'on-secondary-container': '#E2E8F0',
+        'success': '#CBD5E1',
+        'on-success': '#0F1117',
+        'success-container': '#1E293B',
+        'on-success-container': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+        'carousel-slide': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'carousel-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task-Flow Header -->
+    <header class="sticky top-0 z-40 bg-surface-container border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+
+        <!-- Left: Back + Brand + Movie & Showtime Context -->
+        <div class="flex items-center gap-4 min-w-0">
+          <a href="../showtimes/MidnightHarbourShowtimes.html" aria-label="Back to showtimes" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+
+          <a href="../home/CineBookHome.html" class="hidden sm:flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2.1a1.9 1.9 0 0 0 0 3.8v2.1a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2.1a1.9 1.9 0 0 0 0-3.8V7.5Z" stroke="currentColor" stroke-width="2"></path>
+                <path d="M10 9.5l4.5 2.5L10 14.5v-5Z" fill="currentColor"></path>
+              </svg>
+            </span>
+          </a>
+
+          <div class="flex flex-col min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Midnight Harbour</h1>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-secondary-container border border-secondary text-on-secondary-container uppercase">3D</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">
+              Sathyam Cinemas, Royapettah · Tue, 09 Dec · 6:45 PM
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Change Showtime Link -->
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../showtimes/MidnightHarbourShowtimes.html" data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-surface-elevated border border-outline hover:border-primary font-label text-label-lg text-on-primary-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_calendar</span>
+            <span>Change</span>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Seat Selection Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left / Center: Screen Indicator, Legend & Interactive Seat Grid -->
+        <section aria-label="Cinema seat map" class="lg:col-span-8 flex flex-col gap-6 bg-surface-container border border-outline rounded-lg p-5 sm:p-8 shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
+
+          <!-- Curved Glowing Screen Indicator -->
+          <div class="flex flex-col items-center gap-2 pt-1 pb-4">
+            <div class="w-full max-w-xl relative flex flex-col items-center">
+              <svg viewBox="0 0 520 44" class="w-full h-10 overflow-visible" aria-hidden="true">
+                <defs>
+                  <linearGradient id="screenArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#3E455B" stop-opacity="0.3"></stop>
+                    <stop offset="50%" stop-color="#C82333" stop-opacity="0.95"></stop>
+                    <stop offset="100%" stop-color="#3E455B" stop-opacity="0.3"></stop>
+                  </linearGradient>
+                  <filter id="screenGlow" x="-10%" y="-40%" width="120%" height="200%">
+                    <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+                    <feMerge>
+                      <feMergeNode in="blur"></feMergeNode>
+                      <feMergeNode in="SourceGraphic"></feMergeNode>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <path d="M 24 34 Q 260 -4 496 34" fill="none" stroke="url(#screenArcGrad)" stroke-width="4" stroke-linecap="round" filter="url(#screenGlow)"></path>
+                <path d="M 48 36 Q 260 4 472 36 L 456 44 Q 260 16 64 44 Z" fill="#C82333" fill-opacity="0.08"></path>
+              </svg>
+              <span data-design-text-token="label-md" class="font-label text-label-md tracking-widest uppercase text-on-surface-muted">SCREEN THIS WAY</span>
+            </div>
+          </div>
+
+          <!-- Legend: Seat Types & States -->
+          <div class="flex flex-col gap-3 pb-5 border-b border-outline">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <!-- Seat Tiers -->
+              <div class="flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-sm bg-surface-elevated border border-outline-strong inline-block" aria-hidden="true"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">Silver ₹150</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-sm bg-secondary-container border border-secondary inline-block" aria-hidden="true"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">Gold ₹220</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-sm bg-primary-container border border-primary/70 inline-block" aria-hidden="true"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">Premium ₹320</span>
+                </div>
+              </div>
+
+              <!-- Seat States -->
+              <div class="flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-sm bg-surface-elevated border border-outline-strong inline-block" aria-hidden="true"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Available</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-sm bg-primary border border-primary inline-block" aria-hidden="true"></span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Selected</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-sm bg-surface border border-outline inline-flex items-center justify-center relative" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5 text-on-surface-muted" viewBox="0 0 16 16" fill="none">
+                      <path d="M3 13L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Booked</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Maximum 8 Seats Note + Limit Alert -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-on-primary-container" aria-hidden="true">info</span>
+                <span>Maximum 8 seats per booking</span>
+              </p>
+              <p id="seat-limit-alert" role="alert" class="hidden font-label text-label-md text-on-primary-container bg-primary-container border border-primary/60 px-2.5 py-1 rounded-sm">
+                You can select up to 8 seats per booking.
+              </p>
+            </div>
+          </div>
+
+          <!-- Seat Grid (Rows A–J, 12 Seats per Row, 3-6-3 Aisle Layout) -->
+          <div class="overflow-x-auto pb-2">
+            <div id="seat-grid" class="min-w-[540px] flex flex-col gap-2.5 items-center" role="group" aria-label="Seat grid rows A through J">
+              <!-- Rendered by inline JS -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Side Summary Panel -->
+        <aside aria-label="Booking summary" class="lg:col-span-4 lg:sticky lg:top-24 bg-surface-container border border-outline rounded-lg p-6 shadow-[0_8px_24px_rgba(0,0,0,0.35)] flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline pb-4">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Booking Summary</h2>
+            <span id="seat-count-badge" data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-surface-elevated border border-outline text-on-surface tabular-nums">
+              2 Seats
+            </span>
+          </div>
+
+          <!-- Show Info Recap -->
+          <div class="flex flex-col gap-1 bg-surface-elevated border border-outline rounded-md p-3.5">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Midnight Harbour (3D)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sathyam Cinemas, Royapettah</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">Tue, 09 Dec · 6:45 PM</span>
+          </div>
+
+          <!-- Selected Seats List -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Selected Seats</span>
+              <button id="clear-seats-btn" type="button" data-design-text-token="label-md" class="font-label text-label-md text-on-primary-container hover:text-on-surface transition-colors">
+                Clear all
+              </button>
+            </div>
+            <div id="selected-seats-chips" class="flex flex-wrap gap-2 min-h-[36px] items-center">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Seat Types Breakdown -->
+          <div id="tier-breakdown" class="flex flex-col gap-2.5 border-t border-outline pt-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Total Amount -->
+          <div class="flex items-center justify-between border-t border-outline pt-4">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total Amount</span>
+            <span id="total-amount" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">₹440</span>
+          </div>
+
+          <!-- Primary Action: Proceed to Pay -->
+          <!-- COMPONENT: button-primary -->
+          <button id="proceed-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Proceed to Pay</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+            Tickets once booked cannot be cancelled after showtime.
+          </p>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var MAX_SEATS = 8;
+      var ROWS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+      var TIERS = {
+        A: { name: 'Silver', price: 150, cls: 'bg-surface-elevated border-outline-strong text-on-surface hover:border-primary' },
+        B: { name: 'Silver', price: 150, cls: 'bg-surface-elevated border-outline-strong text-on-surface hover:border-primary' },
+        C: { name: 'Silver', price: 150, cls: 'bg-surface-elevated border-outline-strong text-on-surface hover:border-primary' },
+        D: { name: 'Gold', price: 220, cls: 'bg-secondary-container border-secondary text-on-secondary-container hover:border-primary' },
+        E: { name: 'Gold', price: 220, cls: 'bg-secondary-container border-secondary text-on-secondary-container hover:border-primary' },
+        F: { name: 'Gold', price: 220, cls: 'bg-secondary-container border-secondary text-on-secondary-container hover:border-primary' },
+        G: { name: 'Gold', price: 220, cls: 'bg-secondary-container border-secondary text-on-secondary-container hover:border-primary' },
+        H: { name: 'Premium', price: 320, cls: 'bg-primary-container border-primary/60 text-on-primary-container hover:border-primary' },
+        I: { name: 'Premium', price: 320, cls: 'bg-primary-container border-primary/60 text-on-primary-container hover:border-primary' },
+        J: { name: 'Premium', price: 320, cls: 'bg-primary-container border-primary/60 text-on-primary-container hover:border-primary' }
+      };
+
+      var BOOKED_SEATS = new Set([
+        'A4', 'A5', 'B6', 'B7', 'C5', 'C6',
+        'D7', 'D8', 'E4', 'E5', 'E6', 'F8', 'F9', 'G5', 'G6', 'G7',
+        'H4', 'H5', 'I6', 'I7', 'J5', 'J6', 'J7', 'J8'
+      ]);
+
+      var selectedSeats = new Set(['D5', 'D6']);
+
+      var gridEl = document.getElementById('seat-grid');
+      var chipsEl = document.getElementById('selected-seats-chips');
+      var breakdownEl = document.getElementById('tier-breakdown');
+      var totalEl = document.getElementById('total-amount');
+      var countBadgeEl = document.getElementById('seat-count-badge');
+      var proceedBtn = document.getElementById('proceed-btn');
+      var clearBtn = document.getElementById('clear-seats-btn');
+      var limitAlert = document.getElementById('seat-limit-alert');
+
+      function renderGrid() {
+        gridEl.innerHTML = '';
+        var lastTier = '';
+
+        ROWS.forEach(function (row) {
+          var tier = TIERS[row];
+          if (tier.name !== lastTier) {
+            var divider = document.createElement('div');
+            divider.className = 'w-full flex items-center gap-3 pt-2 pb-1';
+            divider.innerHTML =
+              '<span class="h-px flex-1 bg-outline"></span>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-muted tabular-nums">' +
+              tier.name + ' · ₹' + tier.price +
+              '</span>' +
+              '<span class="h-px flex-1 bg-outline"></span>';
+            gridEl.appendChild(divider);
+            lastTier = tier.name;
+          }
+
+          var rowWrap = document.createElement('div');
+          rowWrap.className = 'flex items-center gap-2';
+
+          var rowLabel = document.createElement('span');
+          rowLabel.className = 'w-5 text-center font-label text-label-md text-on-surface-muted select-none';
+          rowLabel.textContent = row;
+          rowWrap.appendChild(rowLabel);
+
+          for (var col = 1; col <= 12; col++) {
+            if (col === 4 || col === 10) {
+              var aisle = document.createElement('span');
+              aisle.className = 'w-4 sm:w-6 shrink-0';
+              aisle.setAttribute('aria-hidden', 'true');
+              rowWrap.appendChild(aisle);
+            }
+
+            var seatId = row + col;
+            var isBooked = BOOKED_SEATS.has(seatId);
+            var isSelected = selectedSeats.has(seatId);
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-seat', seatId);
+            btn.className = 'w-8 h-8 rounded-sm border font-label text-label-sm tabular-nums inline-flex items-center justify-center relative transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ';
+
+            if (isBooked) {
+              btn.disabled = true;
+              btn.setAttribute('aria-disabled', 'true');
+              btn.setAttribute('aria-label', 'Seat ' + seatId + ', Booked');
+              btn.className += 'bg-surface border-outline text-on-surface-muted cursor-not-allowed';
+              btn.innerHTML =
+                '<span class="sr-only">' + col + '</span>' +
+                '<svg class="w-3.5 h-3.5 text-on-surface-muted" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+                '<path d="M3 13L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+                '</svg>';
+            } else if (isSelected) {
+              btn.setAttribute('aria-pressed', 'true');
+              btn.setAttribute('aria-label', 'Seat ' + seatId + ', ' + tier.name + ' ₹' + tier.price + ', Selected');
+              btn.className += 'bg-primary border-primary text-on-primary shadow-[0_0_12px_rgba(200,35,51,0.35)]';
+              btn.textContent = col;
+            } else {
+              btn.setAttribute('aria-pressed', 'false');
+              btn.setAttribute('aria-label', 'Seat ' + seatId + ', ' + tier.name + ' ₹' + tier.price + ', Available');
+              btn.className += tier.cls;
+              btn.textContent = col;
+            }
+
+            if (!isBooked) {
+              btn.addEventListener('click', (function (id) {
+                return function () { toggleSeat(id); };
+              })(seatId));
+            }
+
+            rowWrap.appendChild(btn);
+          }
+
+          var rowLabelRight = document.createElement('span');
+          rowLabelRight.className = 'w-5 text-center font-label text-label-md text-on-surface-muted select-none';
+          rowLabelRight.setAttribute('aria-hidden', 'true');
+          rowLabelRight.textContent = row;
+          rowWrap.appendChild(rowLabelRight);
+
+          gridEl.appendChild(rowWrap);
+        });
+      }
+
+      function toggleSeat(seatId) {
+        limitAlert.classList.add('hidden');
+        if (selectedSeats.has(seatId)) {
+          selectedSeats.delete(seatId);
+        } else {
+          if (selectedSeats.size >= MAX_SEATS) {
+            limitAlert.classList.remove('hidden');
+            return;
+          }
+          selectedSeats.add(seatId);
+        }
+        renderGrid();
+        renderSummary();
+      }
+
+      function renderSummary() {
+        var seatsArr = Array.from(selectedSeats).sort(function (a, b) {
+          var rowA = a.charAt(0), rowB = b.charAt(0);
+          if (rowA !== rowB) return rowA.localeCompare(rowB);
+          return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+        });
+
+        countBadgeEl.textContent = seatsArr.length + (seatsArr.length === 1 ? ' Seat' : ' Seats');
+
+        if (seatsArr.length === 0) {
+          chipsEl.innerHTML = '<span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">No seats selected yet</span>';
+          breakdownEl.innerHTML = '<div class="flex items-center justify-between text-body-md text-on-surface-muted"><span>Select seats from the map</span><span class="tabular-nums">₹0</span></div>';
+          totalEl.textContent = '₹0';
+          proceedBtn.disabled = true;
+          proceedBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-surface-elevated text-on-surface-muted border border-outline cursor-not-allowed font-label';
+          clearBtn.classList.add('hidden');
+          return;
+        }
+
+        clearBtn.classList.remove('hidden');
+
+        chipsEl.innerHTML = '';
+        var tierCounts = {};
+        var total = 0;
+
+        seatsArr.forEach(function (id) {
+          var row = id.charAt(0);
+          var tier = TIERS[row];
+          total += tier.price;
+          if (!tierCounts[tier.name]) {
+            tierCounts[tier.name] = { count: 0, price: tier.price };
+          }
+          tierCounts[tier.name].count += 1;
+
+          var chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-md tabular-nums';
+          chip.textContent = id;
+          chipsEl.appendChild(chip);
+        });
+
+        breakdownEl.innerHTML = '';
+        Object.keys(tierCounts).forEach(function (tierName) {
+          var info = tierCounts[tierName];
+          var subtotal = info.count * info.price;
+          var line = document.createElement('div');
+          line.className = 'flex items-center justify-between text-body-md';
+          line.innerHTML =
+            '<span class="text-on-surface-muted tabular-nums">' + info.count + ' × ' + tierName + ' (₹' + info.price + ')</span>' +
+            '<span class="text-on-surface font-label tabular-nums">₹' + subtotal + '</span>';
+          breakdownEl.appendChild(line);
+        });
+
+        totalEl.textContent = '₹' + total;
+        proceedBtn.disabled = false;
+        proceedBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md bg-primary text-on-primary font-label hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(200,35,51,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-state-change ease-state-change';
+      }
+
+      clearBtn.addEventListener('click', function () {
+        selectedSeats.clear();
+        limitAlert.classList.add('hidden');
+        renderGrid();
+        renderSummary();
+      });
+
+      renderGrid();
+      renderSummary();
+    })();
+  </script>
+
+
+</body></html>

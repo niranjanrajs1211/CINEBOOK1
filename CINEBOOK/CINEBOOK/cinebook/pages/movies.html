@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Browse, filter and sort movies on CineBook.">
+  <title>Movies — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/movies.css">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="movies-main">
+    <div class="container movies-page-content">
+      <header class="movies-page-header">
+        <div>
+          <h1>Movies</h1>
+          <p>Showing <strong id="result-count" aria-live="polite">0</strong> movies in <span class="city-label">Chennai</span></p>
+        </div>
+        <div class="sort-control">
+          <label for="sort-select">Sort by</label>
+          <select class="select" id="sort-select" aria-label="Sort movies">
+            <option value="popularity">Popularity</option>
+            <option value="rating">Rating</option>
+            <option value="release">Release date</option>
+            <option value="title">Title A-Z</option>
+          </select>
+        </div>
+      </header>
+
+      <div class="movies-layout">
+        <details class="filter-panel" id="filter-panel">
+          <summary class="filter-panel-summary">
+            <span>Filters <span class="filter-active-count" id="active-filter-count" aria-live="polite"></span></span>
+            <span class="filter-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="filter-panel-content">
+            <div class="filter-panel-heading">
+              <h2>Filters</h2>
+              <button class="filter-clear" id="clear-filters" type="button">Clear filters</button>
+            </div>
+            <div id="filter-groups"></div>
+          </div>
+        </details>
+
+        <section class="movies-results" aria-label="Movie results">
+          <div class="movies-grid" id="movies-grid" aria-live="polite"></div>
+          <div class="movies-empty" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">⌕</span>
+            <h2>No movies match these filters</h2>
+            <p>Try clearing one or more filters to see all available titles.</p>
+            <button class="button" id="empty-reset" type="button">Clear filters</button>
+          </div>
+          <nav class="movies-pagination" id="movies-pagination" aria-label="Movies pagination" hidden></nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div data-cinebook-footer></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/movies.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="description" content="Movie details, cast, reviews and showtimes on CineBook.">
+  <title>Movie Details — CineBook</title>
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/movie-details.css?v=5">
+</head>
+<body>
+  <div data-cinebook-navbar></div>
+
+  <main class="movie-details-main">
+    <div class="movie-details-page" id="movie-details-page" hidden>
+      <section class="movie-overview" id="movie-overview" aria-label="Movie overview">
+        <img class="movie-backdrop" id="movie-backdrop" alt="" aria-hidden="true">
+        <div class="movie-backdrop-shade" aria-hidden="true"></div>
+        <div class="container movie-overview-inner">
+          <div class="movie-poster-wrap">
+            <img class="movie-poster" id="movie-poster" alt="">
+            <div class="movie-poster-badges">
+              <span class="badge badge-accent" id="movie-status"></span>
+              <span class="badge" id="movie-certificate"></span>
+            </div>
+          </div>
+
+          <div class="movie-overview-copy">
+            <div class="movie-overview-rating" id="movie-rating"></div>
+            <h1 id="movie-title"></h1>
+            <div class="movie-genres" id="movie-genres"></div>
+            <div class="movie-metadata" id="movie-metadata"></div>
+            <div class="movie-overview-actions" id="movie-overview-actions"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="movie-section-nav">
+        <div class="container">
+          <nav aria-label="Movie details sections">
+            <a href="#synopsis">Synopsis</a>
+            <a href="#cast-crew">Cast &amp; Crew</a>
+            <a href="#trailer">Trailer</a>
+            <a href="#stills">Stills</a>
+            <a href="#reviews">Reviews</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="container movie-detail-sections">
+        <section class="movie-synopsis" id="synopsis" aria-labelledby="synopsis-heading">
+          <h2 id="synopsis-heading">Synopsis</h2>
+          <p id="movie-synopsis"></p>
+        </section>
+
+        <section class="movie-cast-crew" id="cast-crew" aria-labelledby="cast-crew-heading">
+          <h2 id="cast-crew-heading">Cast &amp; Crew</h2>
+          <div class="cast-crew-grid" id="cast-crew-grid"></div>
+        </section>
+
+        <div class="movie-media-grid">
+          <section class="movie-trailer" id="trailer" aria-labelledby="trailer-heading">
+            <h2 id="trailer-heading">Trailer</h2>
+            <div class="trailer-frame" id="trailer-frame"></div>
+          </section>
+
+          <section class="movie-stills" id="stills" aria-labelledby="stills-heading">
+            <h2 id="stills-heading">Stills</h2>
+            <div class="stills-grid" id="stills-grid"></div>
+          </section>
+        </div>
+
+        <section class="movie-reviews" id="reviews" aria-labelledby="reviews-heading">
+          <div class="movie-section-heading">
+            <h2 id="reviews-heading">Reviews</h2>
+            <p class="text-muted" id="reviews-count"></p>
+          </div>
+          <div class="reviews-layout">
+            <aside class="rating-summary card" id="rating-summary" aria-label="Rating summary"></aside>
+            <div class="reviews-column">
+              <form class="review-form card" id="review-form" hidden>
+                <h3>Write a review</h3>
+                <fieldset class="review-rating-field">
+                  <legend>Your rating</legend>
+                  <div class="review-stars" id="review-stars" role="radiogroup" aria-label="Choose a star rating"></div>
+                </fieldset>
+                <label class="review-comment-label" for="review-comment">Your review</label>
+                <textarea class="input" id="review-comment" name="comment" rows="4" maxlength="800" placeholder="What did you think of the movie?" required></textarea>
+                <div class="review-form-footer">
+                  <span class="text-muted">Maximum 800 characters</span>
+                  <button class="button" type="submit">Post review</button>
+                </div>
+              </form>
+              <p class="review-access-note" id="review-access-note" hidden></p>
+              <div class="review-list" id="review-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="movie-not-found container" id="movie-not-found" hidden aria-labelledby="not-found-heading">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h1 id="not-found-heading">Movie not found</h1>
+      <p>We couldn’t find that movie. It may have been removed or the link may be incorrect.</p>
+      <a class="button" href="movies.html">Browse movies</a>
+    </section>
+  </main>
+
+  <aside class="movie-booking-sticky" id="movie-booking-sticky" hidden aria-label="Movie booking">
+    <div class="container movie-booking-inner">
+      <div class="movie-booking-copy">
+        <strong id="sticky-movie-title"></strong>
+        <span id="sticky-movie-meta"></span>
+      </div>
+      <a class="button" id="sticky-book-button" href="#">Book Tickets</a>
+    </div>
+  </aside>
+
+  <div data-cinebook-footer></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/movie-details.js?v=2"></script>
+</body>
+</html>
