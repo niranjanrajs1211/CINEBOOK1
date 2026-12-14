@@ -415,12 +415,30 @@
 
   function requestJson(url, options) {
     return root.fetch(url, options).then(function (response) {
-      return response.json().then(function (body) {
+      return response.text().then(function (text) {
+        var setupMessage = "The payment API is unavailable. Run npm install, start the app with npm start, and open http://localhost:3000 (not Live Server).";
+        if (!text) {
+          throw new Error(setupMessage);
+        }
+        var body;
+        try {
+          body = JSON.parse(text);
+        } catch (error) {
+          throw new Error(setupMessage);
+        }
         if (!response.ok) {
           throw new Error(body.error || "The payment request failed.");
         }
+        if (!body || typeof body !== "object" || Array.isArray(body)) {
+          throw new Error("The payment API returned an invalid response.");
+        }
         return body;
       });
+    }).catch(function (error) {
+      if (error instanceof TypeError) {
+        throw new Error("Cannot reach the payment API. Run npm start and open http://localhost:3000.");
+      }
+      throw error;
     });
   }
 

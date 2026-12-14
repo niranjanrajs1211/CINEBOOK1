@@ -8,12 +8,25 @@ require("dotenv").config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+function hasRazorpayTestCredentials() {
+    return Boolean(
+        process.env.RAZORPAY_KEY_ID &&
+        process.env.RAZORPAY_KEY_ID.startsWith("rzp_test_") &&
+        process.env.RAZORPAY_KEY_SECRET
+    );
+}
+
+function razorpayTestConfigurationError() {
+    return "Razorpay test credentials are required. Set an rzp_test_ key ID and its test secret in .env.";
+}
+
 app.use(express.json({ limit: "10kb" }));
+app.use(express.static(path.join(__dirname, "CINEBOOK")));
 app.use(express.static(__dirname));
 
 app.get("/api/config", (req, res) => {
-    if (!process.env.RAZORPAY_KEY_ID) {
-        return res.status(500).json({ error: "Razorpay is not configured on the server." });
+    if (!hasRazorpayTestCredentials()) {
+        return res.status(500).json({ error: razorpayTestConfigurationError() });
     }
     res.json({ key_id: process.env.RAZORPAY_KEY_ID });
 });
@@ -23,8 +36,8 @@ app.post("/api/create-order", async (req, res) => {
     if (!Number.isSafeInteger(amount) || amount < 100) {
         return res.status(400).json({ error: "Amount must be an integer of at least 100 paise." });
     }
-    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-        return res.status(500).json({ error: "Razorpay is not configured on the server." });
+    if (!hasRazorpayTestCredentials()) {
+        return res.status(500).json({ error: razorpayTestConfigurationError() });
     }
 
     try {
@@ -62,8 +75,8 @@ app.post("/api/verify-payment", (req, res) => {
     )) {
         return res.status(400).json({ error: "Payment verification fields are required." });
     }
-    if (!process.env.RAZORPAY_KEY_SECRET) {
-        return res.status(500).json({ error: "Razorpay is not configured on the server." });
+    if (!hasRazorpayTestCredentials()) {
+        return res.status(500).json({ error: razorpayTestConfigurationError() });
     }
 
     const expectedSignature = crypto

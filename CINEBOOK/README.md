@@ -1,6 +1,6 @@
 # CineBook
 
-CineBook is a static movie-ticket booking and theatre-management web app built with HTML, CSS, vanilla JavaScript, browser LocalStorage (for demo catalogue/booking workflows), and Supabase (for Contact Us messages). It has no build step or real payment processing.
+CineBook is a movie-ticket booking and theatre-management web app built with HTML, CSS, vanilla JavaScript, browser LocalStorage (for demo catalogue/booking workflows), Supabase (for Contact Us messages), and Razorpay test-mode checkout. Test payments do not charge real money.
 
 ## Pages (15 total)
 
@@ -10,7 +10,7 @@ CineBook is a static movie-ticket booking and theatre-management web app built w
   - `pages/movie-details.html` — Synopsis, cast & crew, trailer, stills, and reviews
   - `pages/showtimes.html` — City-filtered theatre showtimes by date and format
   - `pages/seat-selection.html` — Interactive seat map and tier pricing
-  - `pages/payment.html` — Simulated UPI, Card, and Net Banking checkout with coupons
+  - `pages/payment.html` — Razorpay test-mode checkout with coupons
   - `pages/confirmation.html` — E-ticket pass with QR-style SVG download and print view
   - `pages/my-bookings.html` — Upcoming and past tickets with cancellation support
   - `pages/theatres.html` — Approved theatre directory by city
@@ -61,21 +61,14 @@ alter table public.contact_messages enable row level security;
    - Set `PUBLISHABLE_KEY` to your public **publishable** key (`sb_publishable_...`).
    - **Never** put a `secret` or `service_role` key anywhere in frontend JavaScript or HTML files. Keep `.env` out of version control (`.gitignore` already ignores `.env`).
 
-## Run locally
+## Run locally with test payments
 
-From this `CINEBOOK/` directory, start Python's built-in static web server:
+1. In the repository root (the directory containing `server.js` and `package.json`), copy `.env.example` to `.env`.
+2. Replace the sample values with your Razorpay **Test Mode** Key ID and Key Secret from the Razorpay Dashboard. Test Key IDs start with `rzp_test_`; the server rejects live keys.
+3. Install dependencies if needed with `npm install`.
+4. Start the app with `npm.cmd start` in PowerShell and open [http://localhost:3000](http://localhost:3000).
 
-```powershell
-python -m http.server 8000
-```
-
-If `python` is not on your PATH, try:
-
-```powershell
-py -m http.server 8000
-```
-
-Open [http://localhost:8000](http://localhost:8000). Keep the server running while using the site. Open the site over HTTP rather than directly as a `file://` URL so browser storage and navigation work consistently.
+Keep `.env` private and do not commit it. The payment flow uses Razorpay's test checkout and does not make real charges.
 
 ## Deploy to GitHub Pages
 
@@ -102,4 +95,4 @@ The sample collections are copied into LocalStorage on a browser's first visit. 
 
 ## Important
 
-Payments are simulated and no transaction is made. LocalStorage is device- and browser-specific; it is not shared between visitors or devices and should not be used for production authentication, payments, or personal data.
+Payments run in Razorpay Test Mode and do not charge real money. LocalStorage is device- and browser-specific; it is not shared between visitors or devices and should not be used for production authentication, payments, or personal data.
