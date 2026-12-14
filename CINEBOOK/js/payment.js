@@ -5,8 +5,7 @@
   var show;
   var movie;
   var theatre;
-  var activeMethod = "upi";
-  var selectedBank = "";
+  var paymentVerificationInProgress = false;
   var coupon = null;
   var ticketPrice = 0;
   var convenienceFee = 0;
@@ -263,88 +262,6 @@
     document.getElementById("pay-label").textContent = "Pay " + formatMoney(total);
   }
 
-  function setFieldError(inputId, message) {
-    var input = document.getElementById(inputId);
-    var error = document.getElementById(inputId + "-error");
-    if (!input || !error) {
-      return;
-    }
-    input.setAttribute("aria-invalid", message ? "true" : "false");
-    error.textContent = message || "";
-    error.hidden = !message;
-  }
-
-  function clearPaymentErrors() {
-    ["upi-id", "card-number", "card-name", "card-expiry", "card-cvv"].forEach(function (id) {
-      setFieldError(id, "");
-    });
-    var bankError = document.getElementById("bank-error");
-    bankError.textContent = "";
-    bankError.hidden = true;
-  }
-
-  function validUpi(value) {
-    return /^[A-Z0-9][A-Z0-9._-]{0,254}@[A-Z][A-Z0-9.-]{1,63}$/i.test(value);
-  }
-
-  function validateActiveMethod() {
-    clearPaymentErrors();
-    if (activeMethod === "upi") {
-      var upi = document.getElementById("upi-id").value.trim();
-      if (!validUpi(upi)) {
-        setFieldError("upi-id", "Enter a valid UPI ID (for example, name@bank).");
-        document.getElementById("upi-id").focus();
-        return false;
-      }
-      return true;
-    }
-    if (activeMethod === "card") {
-      var numberInput = document.getElementById("card-number");
-      var digits = numberInput.value.replace(/\s|-/g, "");
-      var name = document.getElementById("card-name").value.trim();
-      var expiry = document.getElementById("card-expiry").value.trim();
-      var cvv = document.getElementById("card-cvv").value.trim();
-      var firstInvalid = null;
-      if (!/^\d{16}$/.test(digits)) {
-        setFieldError("card-number", "Enter a 16-digit card number.");
-        firstInvalid = firstInvalid || "card-number";
-      }
-      if (!name) {
-        setFieldError("card-name", "Enter the name shown on your card.");
-        firstInvalid = firstInvalid || "card-name";
-      }
-      var expiryMatch = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(expiry);
-      if (!expiryMatch) {
-        setFieldError("card-expiry", "Enter expiry as MM/YY.");
-        firstInvalid = firstInvalid || "card-expiry";
-      } else {
-        var current = new Date();
-        var expiryYear = 2000 + Number(expiryMatch[2]);
-        if (expiryYear < current.getFullYear() ||
-          (expiryYear === current.getFullYear() && Number(expiryMatch[1]) < current.getMonth() + 1)) {
-          setFieldError("card-expiry", "This card has expired.");
-          firstInvalid = firstInvalid || "card-expiry";
-        }
-      }
-      if (!/^\d{3,4}$/.test(cvv)) {
-        setFieldError("card-cvv", "Enter a 3 or 4 digit CVV.");
-        firstInvalid = firstInvalid || "card-cvv";
-      }
-      if (firstInvalid) {
-        document.getElementById(firstInvalid).focus();
-        return false;
-      }
-      return true;
-    }
-    if (!selectedBank) {
-      var bankError = document.getElementById("bank-error");
-      bankError.textContent = "Select a bank to continue.";
-      bankError.hidden = false;
-      return false;
-    }
-    return true;
-  }
-
   function applyCoupon() {
     var input = document.getElementById("coupon-code");
     var feedback = document.getElementById("coupon-feedback");
@@ -422,7 +339,7 @@
     return { id: id, reference: reference };
   }
 
-  function persistBooking() {
+  function persistBooking(payment) {
     var latest = latestShowAndConflict();
     if (latest.conflict) {
       showSeatConflict(latest.reason);
@@ -460,7 +377,9 @@
       discount: discount,
       couponCode: coupon ? coupon.code : "",
       totalAmount: total,
-      paymentMethod: activeMethod === "netbanking" ? "Net Banking" : activeMethod.toUpperCase(),
+      paymentMethod: "Razorpay",
+      razorpayPaymentId: payment.razorpay_payment_id,
+      razorpayOrderId: payment.razorpay_order_id,
       bookedAt: bookedAt,
       paymentStatus: "Paid",
       status: "Confirmed"
@@ -494,101 +413,135 @@
     return true;
   }
 
-  function paymentWillSucceed() {
-    var forcedResult = new URLSearchParams(root.location.search).get("demoResult");
-    if (forcedResult === "success") {
-      return true;
+  function requestJson(url, options) {
+    return root.fetch(url, options).then(function (response) {
+      return response.json().then(function (body) {
+        if (!response.ok) {
+          throw new Error(body.error || "The payment request failed.");
+        }
+        return body;
+      });
+    });
+  }
+
+  function showPaymentError(message) {
+    document.getElementById("payment-error-message").textContent = message;
+    document.getElementById("payment-failure").hidden = false;
+  }
+
+  function setPaymentBusy(busy) {
+    var button = document.getElementById("pay-now");
+    var status = document.getElementById("processing-status");
+    var label = document.getElementById("pay-label");
+    button.disabled = busy;
+    if (busy) {
+      button.setAttribute("aria-busy", "true");
+      label.textContent = "Processing payment…";
+      status.textContent = "Connecting to Razorpay…";
+      status.hidden = false;
+      return;
     }
-    if (forcedResult === "failure") {
-      return false;
-    }
-    return Math.random() >= 0.2;
+    button.removeAttribute("aria-busy");
+    label.textContent = "Pay " + formatMoney(total);
+    status.hidden = true;
+  }
+
+  function verifyPayment(payment) {
+    paymentVerificationInProgress = true;
+    document.getElementById("processing-status").textContent = "Verifying your payment…";
+    return requestJson("/api/verify-payment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payment)
+    }).then(function (result) {
+      if (result.verified !== true) {
+        paymentVerificationInProgress = false;
+        setPaymentBusy(false);
+        showPaymentError("Payment verification failed. Your booking was not confirmed.");
+        return;
+      }
+      paymentVerificationInProgress = false;
+      try {
+        if (!persistBooking(payment)) {
+          setPaymentBusy(false);
+          showPaymentError("Payment was verified, but the seats could not be reserved. Contact CineBook support before retrying.");
+          document.getElementById("pay-now").disabled = true;
+        }
+      } catch (error) {
+        setPaymentBusy(false);
+        showPaymentError("Payment was verified, but we couldn't save your booking. Contact CineBook support before retrying.");
+        root.CineBookUI.showToast("We couldn't save your booking: " + error.message, "error");
+      }
+    }, function (error) {
+      paymentVerificationInProgress = false;
+      setPaymentBusy(false);
+      showPaymentError(error.message || "Payment verification failed. Your booking was not confirmed.");
+    });
   }
 
   function processPayment() {
-    if (!validateActiveMethod()) {
-      return;
-    }
     var availability = latestShowAndConflict();
     if (availability.conflict) {
       showSeatConflict(availability.reason);
       return;
     }
-    var button = document.getElementById("pay-now");
-    var status = document.getElementById("processing-status");
-    var label = document.getElementById("pay-label");
+    var amount = Math.round(total * 100);
+    if (!Number.isSafeInteger(amount) || amount < 100) {
+      showPaymentError("The payment total must be at least ₹1.00.");
+      return;
+    }
     document.getElementById("payment-failure").hidden = true;
     document.getElementById("seat-conflict").hidden = true;
-    button.disabled = true;
-    button.setAttribute("aria-busy", "true");
-    label.textContent = "Processing payment…";
-    status.textContent = "Please wait while we process your demo payment.";
-    status.hidden = false;
-    root.setTimeout(function () {
-      status.hidden = true;
-      button.disabled = false;
-      button.removeAttribute("aria-busy");
-      label.textContent = "Pay " + formatMoney(total);
-      if (!paymentWillSucceed()) {
-        document.getElementById("payment-failure").hidden = false;
-        return;
-      }
-      try {
-        persistBooking();
-      } catch (error) {
-        root.CineBookUI.showToast("We couldn't save your booking: " + error.message, "error");
-      }
-    }, 900);
-  }
+    setPaymentBusy(true);
 
-  function setMethod(method) {
-    activeMethod = method;
-    document.querySelectorAll(".payment-tab").forEach(function (tab) {
-      var selected = tab.dataset.method === method;
-      tab.classList.toggle("is-active", selected);
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
+    requestJson("/api/create-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: amount })
+    }).then(function (order) {
+      if (typeof root.Razorpay !== "function") {
+        throw new Error("Razorpay Checkout did not load. Check your connection and try again.");
+      }
+      return requestJson("/api/config").then(function (config) {
+        if (!config.key_id || !order.order_id) {
+          throw new Error("Razorpay is not configured correctly.");
+        }
+        var checkout = new root.Razorpay({
+          key: config.key_id,
+          amount: order.amount,
+          currency: order.currency,
+          name: "CineBook",
+          description: movie.title + " movie tickets",
+          order_id: order.order_id,
+          handler: function (payment) {
+            verifyPayment(payment);
+          },
+          modal: {
+            ondismiss: function () {
+              if (paymentVerificationInProgress) {
+                return;
+              }
+              setPaymentBusy(false);
+              document.getElementById("processing-status").textContent =
+                "Payment cancelled. You can try again when ready.";
+              document.getElementById("processing-status").hidden = false;
+            }
+          }
+        });
+        checkout.on("payment.failed", function (event) {
+          setPaymentBusy(false);
+          var description = event && event.error && event.error.description;
+          showPaymentError(description || "Payment failed. No booking was confirmed.");
+        });
+        checkout.open();
+      });
+    }).catch(function (error) {
+      setPaymentBusy(false);
+      showPaymentError(error.message || "Unable to start checkout. Please try again.");
     });
-    ["upi", "card", "netbanking"].forEach(function (name) {
-      document.getElementById("panel-" + name).hidden = name !== method;
-    });
-    clearPaymentErrors();
   }
 
   function initializeInteractions() {
-    document.querySelectorAll(".payment-tab").forEach(function (tab) {
-      tab.addEventListener("click", function () { setMethod(tab.dataset.method); });
-    });
-    document.querySelectorAll(".bank-option").forEach(function (button) {
-      button.addEventListener("click", function () {
-        selectedBank = button.dataset.bank;
-        document.querySelectorAll(".bank-option").forEach(function (option) {
-          option.setAttribute("aria-checked", String(option === button));
-        });
-        var error = document.getElementById("bank-error");
-        error.textContent = "";
-        error.hidden = true;
-      });
-    });
-    document.getElementById("verify-upi").addEventListener("click", function () {
-      var value = document.getElementById("upi-id").value.trim();
-      var status = document.getElementById("upi-status");
-      if (!validUpi(value)) {
-        status.textContent = "Enter a valid UPI ID (for example, name@bank).";
-        status.classList.add("is-error");
-        setFieldError("upi-id", "Enter a valid UPI ID.");
-      } else {
-        setFieldError("upi-id", "");
-        status.textContent = "UPI ID format verified for this demo.";
-        status.classList.remove("is-error");
-      }
-    });
-    document.getElementById("upi-id").addEventListener("input", function () {
-      setFieldError("upi-id", "");
-      var status = document.getElementById("upi-status");
-      status.textContent = "";
-      status.classList.remove("is-error");
-    });
     document.getElementById("apply-coupon").addEventListener("click", applyCoupon);
     document.getElementById("coupon-code").addEventListener("keydown", function (event) {
       if (event.key === "Enter") {
@@ -600,17 +553,6 @@
     document.getElementById("try-again").addEventListener("click", function () {
       document.getElementById("payment-failure").hidden = true;
       document.getElementById("pay-now").focus();
-    });
-    document.getElementById("card-number").addEventListener("input", function (event) {
-      var digits = event.target.value.replace(/\D/g, "").slice(0, 16);
-      event.target.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
-    });
-    document.getElementById("card-expiry").addEventListener("input", function (event) {
-      var digits = event.target.value.replace(/\D/g, "").slice(0, 4);
-      event.target.value = digits.length > 2 ? digits.slice(0, 2) + "/" + digits.slice(2) : digits;
-    });
-    document.getElementById("card-cvv").addEventListener("input", function (event) {
-      event.target.value = event.target.value.replace(/\D/g, "").slice(0, 4);
     });
   }
 

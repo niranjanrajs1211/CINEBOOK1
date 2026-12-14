@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f1117">
-  <meta name="description" content="Review your CineBook order and complete demo payment.">
+  <meta name="description" content="Review your CineBook order and pay securely with Razorpay.">
   <title>Payment — CineBook</title>
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/payment.css">
@@ -40,21 +40,21 @@
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
-          <span>Demo payment, no real transaction</span>
+          <span>Secure payments powered by Razorpay</span>
         </div>
       </div>
     </header>
 
     <main class="checkout-main">
       <div class="payment-grid">
-        <section class="payment-options" aria-label="Payment options">
+        <section class="payment-options" aria-label="Payment">
           <div class="payment-card method-card">
             <div class="payment-card-heading">
-              <h1>Select Payment Method</h1>
-              <p>Choose UPI, debit or credit card, or net banking to complete your booking.</p>
+              <h1>Pay securely</h1>
+              <p>Choose a payment method in the secure Razorpay checkout window.</p>
             </div>
 
-            <div class="payment-tabs" role="tablist" aria-label="Payment method">
+            <div class="payment-tabs" role="tablist" aria-label="Payment method" hidden>
               <button class="payment-tab is-active" id="tab-upi" type="button" role="tab" aria-selected="true" aria-controls="panel-upi" data-method="upi">
                 <svg class="payment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" stroke="currentColor" stroke-width="1.8"></path>
@@ -75,7 +75,7 @@
               </button>
             </div>
 
-            <div class="payment-panel" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi">
+            <div class="payment-panel" id="panel-upi" role="tabpanel" aria-labelledby="tab-upi" hidden>
               <div class="payment-field">
                 <label for="upi-id">UPI ID / VPA</label>
                 <div class="upi-input-row">
@@ -193,7 +193,7 @@
           <p class="processing-status" id="processing-status" role="status" aria-live="polite" hidden></p>
 
           <div class="payment-failure" id="payment-failure" role="alert" hidden>
-            <p>The demo payment was declined. No amount was charged and your seats are still available.</p>
+            <p id="payment-error-message">Payment could not be completed. No booking was confirmed.</p>
             <button class="button button-secondary" id="try-again" type="button">Try again</button>
           </div>
           <div class="seat-conflict" id="seat-conflict" role="alert" hidden>
@@ -201,7 +201,7 @@
             <a class="button button-secondary" id="choose-seats" href="movies.html">Choose seats</a>
           </div>
 
-          <p class="demo-note">Demo payment, no real transaction</p>
+          <p class="demo-note">Your payment is securely processed by Razorpay.</p>
         </aside>
       </div>
     </main>
@@ -212,6 +212,7 @@
   <script src="../js/storage.js"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/ui.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="../js/payment.js"></script>
 </body>
 </html>
